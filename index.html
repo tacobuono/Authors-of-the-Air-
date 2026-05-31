@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Authors of the Air — Original Compositions for Sync Licensing</title>
-<meta name="description" content="Two composers. 100% original music. 48-hour custom cue turnaround. Direct licensing, no middleman.">
+<title>Authors of the Air — Original Music for Sync Licensing</title>
+<meta name="description" content="Authors of the Air creates original music for film, TV, ads, trailers, and custom sync cues. 100% original, clean rights, direct licensing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
@@ -238,18 +238,15 @@ footer{padding:64px 64px 32px;border-top:1px solid var(--line);}
   <canvas id="hero-cv"></canvas>
   <div id="hero-vign"></div>
   <div class="hero-content">
-    <span class="h-tag">Original Compositions — Direct Licensing</span>
-    <h1 class="h-title">Music that lives<br>in the <em>moment.</em></h1>
-    <span class="h-sub">Two composers writing for sync. 100% original — no samples, no loops. Every track built to land in picture.</span>
-    <div class="h-pills">
-      <span class="h-pill">All Genres</span>
-      <span class="h-pill">Stems Available</span>
-      <span class="h-pill">48h Custom Cues</span>
-      <span class="h-pill">Direct to Composer</span>
-    </div>
+    <span class="h-tag">Authors of the Air</span>
+    <h1 class="h-title">Original Music<br>for <em>Picture.</em></h1>
+    <span class="h-sub">Authors of the Air creates 100% original compositions for film, TV, advertising, trailers, and custom sync briefs. Direct licensing. No samples, no loops, no middleman.</span>
     <div class="h-actions">
-      <button class="h-btn gold" onclick="smooth('catalog')">Browse the Catalog</button>
-      <button class="h-btn" onclick="smooth('contact')">License Inquiry</button>
+      <button class="h-btn gold" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Browse Official Site</button>
+      <a href="maze.html" class="h-btn" style="text-decoration:none;">Enter The Maze</a>
+    </div>
+    <div style="margin-top:24px;">
+      <a href="dream.html" style="color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px dotted var(--muted);padding-bottom:2px;transition:color 0.3s;" onmouseover="this.style.color='var(--off)'" onmouseout="this.style.color='var(--muted)'">Visit The Dream</a>
     </div>
   </div>
   <div class="hero-scroll"><div class="hs-txt">Scroll</div><div class="hs-line"></div></div>
@@ -271,152 +268,130 @@ footer{padding:64px 64px 32px;border-top:1px solid var(--line);}
 <section id="catalog" class="section">
   <div class="si">
     <span class="s-eyebrow rv">The Catalog</span>
-    <h2 class="s-title rv d1">Five tracks.<br><em>All original.</em></h2>
-    <p style="font-family:var(--cor);font-style:italic;font-size:15px;color:var(--muted);margin-top:14px;margin-bottom:48px;" class="rv d2">Built for TV, film, advertising, and trailers. Every track available for immediate non-exclusive licensing.</p>
+    <h2 class="s-title rv d1">Sync-ready.<br><em>Color-coded.</em></h2>
+    <p style="font-family:var(--cor);font-style:italic;font-size:15px;color:var(--muted);margin-top:14px;margin-bottom:48px;" class="rv d2">Five original tracks. Built for picture. Filter by mood, tempo, and vocal status.</p>
 
     <!-- FILTER BAR -->
-    <div class="filter-bar rv d3" id="filter-bar">
+    <div class="filter-bar rv d3" id="filter-bar" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
       <button class="fb on" onclick="filterCat(this,'all')">All Tracks</button>
       <button class="fb" onclick="filterCat(this,'vocal')">Vocal</button>
       <button class="fb" onclick="filterCat(this,'instrumental')">Instrumental</button>
-      <button class="fb" onclick="filterCat(this,'stems')">Stems Available</button>
-    </div>
-
-    <div class="filter-row rv">
-      <span class="fr-lbl">Mood</span>
-      <button class="fr-chip" onclick="toggleChip(this)">Emotional</button>
-      <button class="fr-chip" onclick="toggleChip(this)">Cinematic</button>
-      <button class="fr-chip" onclick="toggleChip(this)">High Energy</button>
-      <button class="fr-chip" onclick="toggleChip(this)">Intimate</button>
-      <button class="fr-chip" onclick="toggleChip(this)">Dark</button>
-      <button class="fr-chip" onclick="toggleChip(this)">Uplifting</button>
+      <button class="fb" onclick="filterCat(this,'cinematic')">Cinematic</button>
+      <button class="fb" onclick="filterCat(this,'emotional')">Emotional</button>
+      <button class="fb" onclick="filterCat(this,'kinetic')">Kinetic</button>
     </div>
 
     <p class="track-count rv"><span id="track-count-n">5</span> tracks</p>
 
     <!-- TRACK GRID -->
-    <div id="track-grid">
-
-      <div class="tcard rv" data-cat="vocal" data-stems="true" data-mood="emotional dark">
-        <div class="tc-num">01</div>
-        <div class="tc-main">
-          <div class="tc-title">
-            <span class="tc-title-txt">Anxiety</span>
-            <span class="tc-new">New</span>
+    <div id="track-grid" style="display:flex; flex-direction:column; gap:16px;">
+      <!-- TRACK 1 -->
+      <div class="tcard rv" data-cat="vocal emotional cinematic">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:20px; border:1px solid var(--line); border-radius:4px;">
+          <div>
+            <h3 style="font-family:var(--cor); font-size:24px; margin-bottom:8px;">Anxiety</h3>
+            <div style="font-size:12px; color:var(--muted); display:flex; gap:12px;">
+              <span>Vocal</span>
+              <span>Emotional / Dark</span>
+            </div>
           </div>
-          <div class="tc-meta">
-            <span class="tc-meta-item" style="--dc:rgba(255,80,60,.6);">Vocal + Instr.</span>
-            <span class="tc-meta-item">120 BPM</span>
-            <span class="tc-meta-item">D Minor</span>
-            <span class="tc-meta-item">3:45</span>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="tb-play" onclick="playTrack('aud-anxiety', this)" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; cursor:pointer; border-radius:20px;">▶</button>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background:var(--gold); border:none; color:#000; padding:8px 16px; cursor:pointer; border-radius:20px;">License</button>
           </div>
-          <div class="tc-tags">
-            <span class="tc-tag">tension</span><span class="tc-tag">psychological</span><span class="tc-tag">drama</span><span class="tc-tag">character</span>
-          </div>
-        </div>
-        <div class="tc-actions">
-          <div class="tc-wave"><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:18px"></div><div class="tw-bar" style="height:14px"></div><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:12px"></div></div>
-          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-anxiety')" title="Preview">▶</button>
-          <div class="tc-stems">Stems ✓</div>
-          <button class="tc-lic" onclick="openLicModal('Anxiety')">License →</button>
         </div>
       </div>
-
-      <div class="tcard rv d1" data-cat="vocal" data-stems="true" data-mood="emotional cinematic">
-        <div class="tc-num">02</div>
-        <div class="tc-main">
-          <div class="tc-title"><span class="tc-title-txt">Two Way Street</span></div>
-          <div class="tc-meta">
-            <span class="tc-meta-item">Vocal + Instr.</span>
-            <span class="tc-meta-item">98 BPM</span>
-            <span class="tc-meta-item">G Major</span>
-            <span class="tc-meta-item">4:12</span>
+      <!-- TRACK 2 -->
+      <div class="tcard rv" data-cat="instrumental cinematic">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:20px; border:1px solid var(--line); border-radius:4px;">
+          <div>
+            <h3 style="font-family:var(--cor); font-size:24px; margin-bottom:8px;">Two Way Street</h3>
+            <div style="font-size:12px; color:var(--muted); display:flex; gap:12px;">
+              <span>Instrumental</span>
+              <span>Cinematic / Reflective</span>
+            </div>
           </div>
-          <div class="tc-tags">
-            <span class="tc-tag">relationship</span><span class="tc-tag">narrative</span><span class="tc-tag">drama</span><span class="tc-tag">emotional</span>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="tb-play" onclick="playTrack('aud-two-way-street', this)" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; cursor:pointer; border-radius:20px;">▶</button>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background:var(--gold); border:none; color:#000; padding:8px 16px; cursor:pointer; border-radius:20px;">License</button>
           </div>
-        </div>
-        <div class="tc-actions">
-          <div class="tc-wave"><div class="tw-bar" style="height:14px"></div><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:16px"></div><div class="tw-bar" style="height:8px"></div></div>
-          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-two-way-street')" title="Preview">▶</button>
-          <div class="tc-stems">Stems ✓</div>
-          <button class="tc-lic" onclick="openLicModal('Two Way Street')">License →</button>
         </div>
       </div>
-
-      <div class="tcard rv d2" data-cat="vocal" data-stems="true" data-mood="dark intimate">
-        <div class="tc-num">03</div>
-        <div class="tc-main">
-          <div class="tc-title"><span class="tc-title-txt">Secrets</span></div>
-          <div class="tc-meta">
-            <span class="tc-meta-item">Vocal</span>
-            <span class="tc-meta-item">75 BPM</span>
-            <span class="tc-meta-item">A Minor</span>
-            <span class="tc-meta-item">3:58</span>
+      <!-- TRACK 3 -->
+      <div class="tcard rv" data-cat="instrumental kinetic">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:20px; border:1px solid var(--line); border-radius:4px;">
+          <div>
+            <h3 style="font-family:var(--cor); font-size:24px; margin-bottom:8px;">Secrets</h3>
+            <div style="font-size:12px; color:var(--muted); display:flex; gap:12px;">
+              <span>Instrumental</span>
+              <span>Kinetic / Tense</span>
+            </div>
           </div>
-          <div class="tc-tags">
-            <span class="tc-tag">mystery</span><span class="tc-tag">intimate</span><span class="tc-tag">suspense</span><span class="tc-tag">reveal</span>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="tb-play" onclick="playTrack('aud-secrets', this)" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; cursor:pointer; border-radius:20px;">▶</button>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background:var(--gold); border:none; color:#000; padding:8px 16px; cursor:pointer; border-radius:20px;">License</button>
           </div>
-        </div>
-        <div class="tc-actions">
-          <div class="tc-wave"><div class="tw-bar" style="height:8px"></div><div class="tw-bar" style="height:16px"></div><div class="tw-bar" style="height:12px"></div><div class="tw-bar" style="height:18px"></div><div class="tw-bar" style="height:10px"></div></div>
-          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-secrets')" title="Preview">▶</button>
-          <div class="tc-stems">Stems ✓</div>
-          <button class="tc-lic" onclick="openLicModal('Secrets')">License →</button>
         </div>
       </div>
-
-      <div class="tcard rv d3" data-cat="instrumental" data-stems="false" data-mood="cinematic uplifting">
-        <div class="tc-num">04</div>
-        <div class="tc-main">
-          <div class="tc-title"><span class="tc-title-txt">Skye Spirit</span></div>
-          <div class="tc-meta">
-            <span class="tc-meta-item">Instrumental</span>
-            <span class="tc-meta-item">88 BPM</span>
-            <span class="tc-meta-item">E Major</span>
-            <span class="tc-meta-item">4:30</span>
+      <!-- TRACK 4 -->
+      <div class="tcard rv" data-cat="instrumental cinematic">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:20px; border:1px solid var(--line); border-radius:4px;">
+          <div>
+            <h3 style="font-family:var(--cor); font-size:24px; margin-bottom:8px;">Skye Spirit</h3>
+            <div style="font-size:12px; color:var(--muted); display:flex; gap:12px;">
+              <span>Instrumental</span>
+              <span>Cinematic / Uplifting</span>
+            </div>
           </div>
-          <div class="tc-tags">
-            <span class="tc-tag">cinematic</span><span class="tc-tag">spiritual</span><span class="tc-tag">ascent</span><span class="tc-tag">landscape</span>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="tb-play" onclick="playTrack('aud-skye-spirit', this)" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; cursor:pointer; border-radius:20px;">▶</button>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background:var(--gold); border:none; color:#000; padding:8px 16px; cursor:pointer; border-radius:20px;">License</button>
           </div>
-        </div>
-        <div class="tc-actions">
-          <div class="tc-wave"><div class="tw-bar" style="height:12px"></div><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:16px"></div><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:18px"></div></div>
-          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-skye-spirit')" title="Preview">▶</button>
-          <div class="tc-stems" style="opacity:.3">No Stems</div>
-          <button class="tc-lic" onclick="openLicModal('Skye Spirit')">License →</button>
         </div>
       </div>
-
-      <div class="tcard rv d4" data-cat="instrumental" data-stems="true" data-mood="high-energy uplifting">
-        <div class="tc-num">05</div>
-        <div class="tc-main">
-          <div class="tc-title"><span class="tc-title-txt">Bop</span></div>
-          <div class="tc-meta">
-            <span class="tc-meta-item">Instrumental</span>
-            <span class="tc-meta-item">140 BPM</span>
-            <span class="tc-meta-item">C Major</span>
-            <span class="tc-meta-item">2:58</span>
+      <!-- TRACK 5 -->
+      <div class="tcard rv" data-cat="instrumental kinetic">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:20px; border:1px solid var(--line); border-radius:4px;">
+          <div>
+            <h3 style="font-family:var(--cor); font-size:24px; margin-bottom:8px;">Bop</h3>
+            <div style="font-size:12px; color:var(--muted); display:flex; gap:12px;">
+              <span>Instrumental</span>
+              <span>Kinetic / Upbeat</span>
+            </div>
           </div>
-          <div class="tc-tags">
-            <span class="tc-tag">energy</span><span class="tc-tag">fun</span><span class="tc-tag">advertising</span><span class="tc-tag">motion</span>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="tb-play" onclick="playTrack('aud-bop', this)" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; cursor:pointer; border-radius:20px;">▶</button>
+            <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background:var(--gold); border:none; color:#000; padding:8px 16px; cursor:pointer; border-radius:20px;">License</button>
           </div>
-        </div>
-        <div class="tc-actions">
-          <div class="tc-wave"><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:14px"></div><div class="tw-bar" style="height:18px"></div><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:16px"></div></div>
-          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-bop')" title="Preview">▶</button>
-          <div class="tc-stems">Stems ✓</div>
-          <button class="tc-lic" onclick="openLicModal('Bop')">License →</button>
         </div>
       </div>
-
-    </div><!-- end track-grid -->
-
-    <p style="margin-top:48px;font-family:var(--cor);font-style:italic;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:32px;" class="rv">Need something specific? We write custom cues to brief — 48h turnaround. <button onclick="smooth('contact')" style="background:none;border:none;color:var(--gold);font-family:var(--cor);font-style:italic;font-size:14px;text-decoration:underline;text-underline-offset:4px;">Tell us what you need →</button></p>
+    </div>
   </div>
 </section>
 
-<div class="section-div"></div>
+<!-- ══ ABOUT / COMPOSER STORY ══ -->
+<section id="about" class="section" style="background:var(--void2); margin-top:60px;">
+  <div class="si">
+    <div style="display:flex; flex-wrap:wrap; gap:60px;">
+      <div style="flex:1; min-width:300px;">
+        <span class="s-eyebrow rv">Composer Profile</span>
+        <h2 class="s-title rv d1">Sound as<br><em>color</em>.</h2>
+        <p class="rv d2" style="font-size:16px; color:var(--muted); line-height:1.7; margin-top:24px;">Synesthesia isn’t just a concept here; it’s the writing process. Every composition begins as a visual palette before it becomes audio. This means the tracks are inherently mapped to visual storytelling.</p>
+        <p class="rv d3" style="font-size:16px; color:var(--muted); line-height:1.7; margin-top:16px;">We write for picture. We see the scene, internalize the color, and translate it into a cue. The result is music that feels entirely glued to the frame.</p>
+      </div>
+      <div style="flex:1; min-width:300px; display:flex; flex-direction:column; justify-content:center; gap:20px;">
+        <div class="rv d2" style="background:rgba(255,255,255,0.02); padding:32px; border-left:2px solid var(--gold);">
+          <h4 style="font-family:var(--cor); font-size:20px; color:var(--cream); margin-bottom:8px;">100% Original</h4>
+          <p style="font-size:13px; color:var(--muted);">No sample packs. No loops. Clean rights direct from the composer.</p>
+        </div>
+        <div class="rv d3" style="background:rgba(255,255,255,0.02); padding:32px; border-left:2px solid var(--gold);">
+          <h4 style="font-family:var(--cor); font-size:20px; color:var(--cream); margin-bottom:8px;">48h Custom Cues</h4>
+          <p style="font-size:13px; color:var(--muted);">Tell us the scene, mood, and placement type. We deliver custom cues in 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ══ ABOUT ══ -->
 <section id="story" class="section">
@@ -498,52 +473,35 @@ footer{padding:64px 64px 32px;border-top:1px solid var(--line);}
 <!-- ══ CONTACT ══ -->
 <section id="contact" class="section">
   <div class="si">
-    <div class="contact-grid">
-      <div>
-        <span class="s-eyebrow rv">License / Inquire</span>
-        <h2 class="s-title rv d1">Let's put it<br><em>in picture.</em></h2>
-        <p style="font-family:var(--cor);font-style:italic;font-size:15px;color:var(--muted);margin:16px 0 36px;line-height:1.8;" class="rv d2">Send us the brief — scene description, mood, tempo, placement type — and we respond within the day. No licensing desk, no forms, just us.</p>
-        <form class="contact-form rv d3" onsubmit="return false;">
-          <input class="cf-input" type="text" placeholder="Your Name">
-          <input class="cf-input" type="email" placeholder="Email Address">
-          <input class="cf-input" type="text" placeholder="Production / Company (optional)">
-          <select class="cf-input cf-select">
-            <option value="" disabled selected>Track or Inquiry Type</option>
-            <option>Anxiety</option>
-            <option>Two Way Street</option>
-            <option>Secrets</option>
-            <option>Skye Spirit</option>
-            <option>Bop</option>
-            <option>Custom Cue (48h turnaround)</option>
-            <option>Multiple Tracks / Catalog Access</option>
+    <span class="s-eyebrow rv">Licensing & Inquiries</span>
+    <h2 class="s-title rv d1">Let's build<br>the <em>scene.</em></h2>
+    <p style="font-family:var(--cor);font-style:italic;font-size:16px;color:var(--muted);max-width:500px;margin-top:14px;margin-bottom:48px;" class="rv d2">Looking for a specific cue? Need to license an existing track? Describe your scene and placement type below.</p>
+
+    <div class="rv d3">
+      <form action="mailto:hello@authorsoftheair.com" method="GET" enctype="text/plain" style="max-width: 600px;">
+        <div style="display:flex; gap:16px; margin-bottom:16px;">
+          <input type="text" name="name" placeholder="Name" style="flex:1; background:none; border:none; border-bottom:1px solid var(--line); color:var(--cream); padding:12px 0; font-family:var(--sg);" required>
+          <input type="email" name="email" placeholder="Email" style="flex:1; background:none; border:none; border-bottom:1px solid var(--line); color:var(--cream); padding:12px 0; font-family:var(--sg);" required>
+        </div>
+        <div style="margin-bottom:16px;">
+          <input type="text" name="company" placeholder="Company / Project" style="width:100%; background:none; border:none; border-bottom:1px solid var(--line); color:var(--cream); padding:12px 0; font-family:var(--sg);">
+        </div>
+        <div style="margin-bottom:16px;">
+          <select name="project_type" style="width:100%; background:none; border:none; border-bottom:1px solid var(--line); color:var(--cream); padding:12px 0; font-family:var(--sg); cursor:pointer;">
+            <option value="" disabled selected style="color:#000;">Project Type...</option>
+            <option value="Film" style="color:#000;">Film</option>
+            <option value="TV" style="color:#000;">TV</option>
+            <option value="Advertisement" style="color:#000;">Advertisement</option>
+            <option value="Trailer" style="color:#000;">Trailer</option>
+            <option value="Documentary" style="color:#000;">Documentary</option>
+            <option value="Other" style="color:#000;">Other</option>
           </select>
-          <textarea class="cf-input" rows="4" placeholder="Describe the scene, placement type, or what you need..."></textarea>
-          <button class="cf-submit">Send Inquiry →</button>
-        </form>
-      </div>
-      <div class="contact-info rv-r">
-        <div class="ci-item">
-          <span class="ci-label">Direct Email</span>
-          <div class="ci-value">hello@authorsoftheair.com</div>
-          <p class="ci-note">We respond to all licensing inquiries within 24 hours.</p>
         </div>
-        <div class="ci-item">
-          <span class="ci-label">Custom Cues</span>
-          <div class="ci-value">48h Turnaround</div>
-          <p class="ci-note">Send us your brief. We write an original composition to your exact spec and deliver within 48 hours.</p>
-          <div class="ci-pill"><div class="ci-dot"></div>Currently accepting briefs</div>
+        <div style="margin-bottom:24px;">
+          <textarea name="scene_description" rows="4" placeholder="Scene description / mood / reference / budget range..." style="width:100%; background:none; border:none; border-bottom:1px solid var(--line); color:var(--cream); padding:12px 0; font-family:var(--sg); resize:vertical;"></textarea>
         </div>
-        <div class="ci-item">
-          <span class="ci-label">License Types</span>
-          <div class="ci-value">All Available</div>
-          <p class="ci-note">Non-exclusive sync · Exclusive sync · Full buyout · TV/Film/Ad/Trailer · Gratis for short film / festival</p>
-        </div>
-        <div class="ci-item" style="border:none;">
-          <span class="ci-label">Based in</span>
-          <div class="ci-value">Dallas, TX</div>
-          <p class="ci-note">Writing for US and international placements.</p>
-        </div>
-      </div>
+        <button type="submit" class="h-btn gold">Send Sync Brief</button>
+      </form>
     </div>
   </div>
 </section>
@@ -702,8 +660,7 @@ function toggleTrackPlay(btn,audId){
 }
 
 /* FILTER */
-function filterCat(btn,cat){
-  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');
+);btn.classList.add('on');
   var cards=document.querySelectorAll('.tcard');var count=0;
   cards.forEach(function(c){
     var show=cat==='all'||(cat==='vocal'&&c.dataset.cat==='vocal')||(cat==='instrumental'&&c.dataset.cat==='instrumental')||(cat==='stems'&&c.dataset.stems==='true');
@@ -719,6 +676,58 @@ function openLicModal(title){document.getElementById('lic-track-name').textConte
 /* REVEAL */
 var rvEls=document.querySelectorAll('.rv,.rv-l,.rv-r');
 (function(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});rvEls.forEach(function(el){obs.observe(el);});})();
+
+function filterCat(btn, cat) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  let count = 0;
+  document.querySelectorAll('.tcard').forEach(card => {
+    const cats = card.getAttribute('data-cat').split(' ');
+    if (cat === 'all' || cats.includes(cat)) {
+      card.style.display = 'block';
+      count++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.getElementById('track-count-n').textContent = count;
+}
+
+var currentAudio = null;
+var currentPlayBtn = null;
+
+function playTrack(audioId, btn) {
+  var aud = document.getElementById(audioId);
+  if (!aud) return;
+
+  if (currentAudio && currentAudio !== aud) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    if (currentPlayBtn) {
+      currentPlayBtn.textContent = '▶';
+      currentPlayBtn.style.background = 'none';
+      currentPlayBtn.style.color = 'var(--gold)';
+    }
+  }
+
+  if (aud.paused) {
+    aud.play().catch(function(){});
+    btn.textContent = '■';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = '#000';
+    currentAudio = aud;
+    currentPlayBtn = btn;
+  } else {
+    aud.pause();
+    aud.currentTime = 0;
+    btn.textContent = '▶';
+    btn.style.background = 'none';
+    btn.style.color = 'var(--gold)';
+    currentAudio = null;
+    currentPlayBtn = null;
+  }
+}
+
 </script>
 </body>
 </html>
