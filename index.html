@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Authors of the Air — Original Music for Sync Licensing</title>
+<meta name="description" content="Authors of the Air creates original music for film, TV, ads, trailers, and custom sync cues. 100% original, clean rights, direct licensing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --void:#030304;--void2:#08080a;--void3:#111116;
+  --cream:#F4F0EA;--off:#D0C8B8;--muted:#8A8075;
+  --gold:#D86040;--gold2:#E88050;--gold3:#F8A070; /* Using a more cinematic rust/orange for accents instead of pure yellow gold */
+  --accent:rgba(216,96,64,.15);
+  --line:rgba(244,240,234,.08);
+  --cor:'Cormorant Garant',Georgia,serif;
+  --sg:'Space Grotesk',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;background:var(--void);}
+body{
+  background: radial-gradient(circle at 50% 0%, var(--void2) 0%, var(--void) 100%);
+  color:var(--cream);font-family:var(--sg);font-weight:300;overflow-x:hidden;
+}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  opacity:.035;mix-blend-mode:overlay;}
+
+/* CINEMATIC LIGHT LEAK */
+.light-leak {
+  position:fixed; top:-20%; left:-10%; width:120%; height:120%;
+  background: radial-gradient(ellipse at 80% 20%, rgba(216,96,64,0.04) 0%, transparent 50%),
+              radial-gradient(ellipse at 20% 80%, rgba(130,140,160,0.03) 0%, transparent 50%);
+  pointer-events:none; z-index:0;
+}
+
+/* SCROLL PROGRESS */
+#sp{position:fixed;top:0;left:0;height:2px;z-index:9000;background:linear-gradient(90deg,var(--gold),var(--gold3));width:0; opacity:0.6;}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:800;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:linear-gradient(rgba(3,3,4,0.9),transparent);transition:all .4s;border-bottom:1px solid transparent;}
+#nav.solid{background:rgba(3,3,4,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.n-logo {font-family:var(--cor);font-size:28px;letter-spacing:1px;cursor:pointer;color:var(--cream); transition:opacity 0.3s;}
+.n-logo:hover {opacity:0.8;}
+.nav-l {font-family:var(--sg); font-size:11px; text-transform:uppercase; letter-spacing:2px; text-decoration:none; color:var(--off); transition:color 0.3s;}
+.nav-l:hover {color:var(--cream);}
+.nav-l.primary {color:var(--gold);}
+
+/* TYPOGRAPHY & SECTIONS */
+.section{position:relative;padding:120px 0;z-index:10;}
+.si{max-width:1200px;margin:0 auto;padding:0 40px;}
+.s-eyebrow{display:block;font-family:var(--sg);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.s-title{font-family:var(--cor);font-size:clamp(40px, 6vw, 72px);font-weight:300;line-height:1.05;color:var(--cream);letter-spacing:-1px;}
+.s-title em{font-style:italic;color:var(--off);}
+
+/* BUTTONS */
+.btn {
+  display:inline-block; font-family:var(--sg); font-size:12px; text-transform:uppercase; letter-spacing:2px;
+  padding:16px 32px; cursor:pointer; text-decoration:none; transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+  border-radius:2px; text-align:center;
+}
+.btn-primary {background:var(--cream); color:var(--void); border:1px solid var(--cream);}
+.btn-primary:hover {background:transparent; color:var(--cream);}
+.btn-secondary {background:transparent; color:var(--cream); border:1px solid var(--line);}
+.btn-secondary:hover {border-color:var(--off); background:rgba(255,255,255,0.03);}
+.btn-accent {background:var(--gold); color:var(--void); border:1px solid var(--gold);}
+.btn-accent:hover {background:transparent; color:var(--gold);}
+
+/* CARDS */
+.track-card {
+  display:grid; grid-template-columns: 1fr auto auto; align-items:center; gap:24px;
+  padding:24px 32px; background:rgba(255,255,255,0.02); border:1px solid var(--line);
+  border-radius:4px; transition:all 0.3s; margin-bottom:16px;
+}
+.track-card:hover {background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.1);}
+.tc-title {font-family:var(--cor); font-size:28px; color:var(--cream); margin-bottom:8px;}
+.tc-tags {display:flex; gap:12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;}
+.tc-tags span {background:rgba(255,255,255,0.05); padding:4px 10px; border-radius:2px;}
+
+/* HERO */
+#hero {height:100vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+.hero-content {text-align:center; z-index:20; max-width:800px; padding:0 40px;}
+.hero-title {font-family:var(--cor); font-size:clamp(60px, 8vw, 110px); font-weight:300; line-height:0.95; letter-spacing:-2px; margin-bottom:24px;}
+.hero-title em {font-style:italic; color:var(--off);}
+.hero-sub {font-family:var(--sg); font-size:16px; line-height:1.6; color:var(--off); margin-bottom:48px; max-width:600px; margin-left:auto; margin-right:auto;}
+.hero-actions {display:flex; gap:20px; justify-content:center; align-items:center;}
+
+@media (max-width: 768px) {
+  #nav {padding:0 20px;}
+  .n-links {display:none;} /* Need a mobile menu or simplify */
+  .track-card {grid-template-columns:1fr; gap:16px; padding:20px;}
+  .hero-actions {flex-direction:column; width:100%;}
+  .btn {width:100%;}
+}
+
+</style>
+</head>
+<body>
+<div class="light-leak"></div>
+<div id="sp"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="n-logo" onclick="window.scrollTo(0,0)">Authors of the Air</div>
+  <div class="n-links">
+    <a href="#catalog" class="nav-l">Catalog</a>
+    <a href="#about" class="nav-l">About</a>
+    <a href="#contact" class="nav-l">Licensing</a>
+    <a href="maze.html" class="nav-l primary" style="margin-left:24px;">The Maze</a>
+    <a href="dream.html" class="nav-l">The Dream</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="s-eyebrow" style="color:var(--muted); margin-bottom:32px;">Authors of the Air</span>
+    <h1 class="hero-title">Original Music<br>for <em>Picture.</em></h1>
+    <p class="hero-sub">Cinematic cues and sync-ready tracks built for music supervisors, filmmakers, ad agencies, and editors. 100% original. Clean rights. Direct licensing.</p>
+    <div class="hero-actions">
+      <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="btn btn-primary">Listen to Catalog</button>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="btn btn-secondary">License Music</button>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog" class="section">
+  <div class="si">
+    <div style="margin-bottom:64px;">
+      <span class="s-eyebrow">Sync-Ready Catalog</span>
+      <h2 class="s-title">Featured <em>Tracks</em></h2>
+      <p style="font-size:16px; color:var(--muted); max-width:500px; margin-top:24px; line-height:1.6;">Direct licensing, stems available, and custom cues within 48 hours. Built for emotional resonance.</p>
+    </div>
+
+    <div id="track-grid">
+      <!-- TRACK 1 -->
+      <div class="track-card">
+        <div>
+          <h3 class="tc-title">Anxiety</h3>
+          <div class="tc-tags">
+            <span>Vocal</span>
+            <span>Tension / Dark Drama</span>
+            <span>Trailer Pulse</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="playTrack('aud-anxiety', this)" style="padding:12px 24px;">▶ Listen</button>
+        <button class="btn btn-accent" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding:12px 24px;">License</button>
+      </div>
+
+      <!-- TRACK 2 -->
+      <div class="track-card">
+        <div>
+          <h3 class="tc-title">Two Way Street</h3>
+          <div class="tc-tags">
+            <span>Instrumental</span>
+            <span>Intimate Drama</span>
+            <span>Reflective</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="playTrack('aud-two-way-street', this)" style="padding:12px 24px;">▶ Listen</button>
+        <button class="btn btn-accent" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding:12px 24px;">License</button>
+      </div>
+
+      <!-- TRACK 3 -->
+      <div class="track-card">
+        <div>
+          <h3 class="tc-title">Secrets</h3>
+          <div class="tc-tags">
+            <span>Instrumental</span>
+            <span>Emotional Montage</span>
+            <span>Kinetic</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="playTrack('aud-secrets', this)" style="padding:12px 24px;">▶ Listen</button>
+        <button class="btn btn-accent" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding:12px 24px;">License</button>
+      </div>
+
+      <!-- TRACK 4 -->
+      <div class="track-card">
+        <div>
+          <h3 class="tc-title">Skye Spirit</h3>
+          <div class="tc-tags">
+            <span>Instrumental</span>
+            <span>Uplifting / Cinematic</span>
+            <span>Indie Romance</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="playTrack('aud-skye-spirit', this)" style="padding:12px 24px;">▶ Listen</button>
+        <button class="btn btn-accent" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding:12px 24px;">License</button>
+      </div>
+
+      <!-- TRACK 5 -->
+      <div class="track-card">
+        <div>
+          <h3 class="tc-title">Bop</h3>
+          <div class="tc-tags">
+            <span>Instrumental</span>
+            <span>Upbeat / Advertising</span>
+            <span>Energy</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="playTrack('aud-bop', this)" style="padding:12px 24px;">▶ Listen</button>
+        <button class="btn btn-accent" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="padding:12px 24px;">License</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR SYNC / ABOUT -->
+<section id="about" class="section" style="background:rgba(255,255,255,0.01); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="si">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+      <div>
+        <span class="s-eyebrow">For Sync</span>
+        <h2 class="s-title" style="font-size:clamp(32px, 4vw, 56px);">Music built for<br><em>the frame.</em></h2>
+        <p style="font-size:16px; color:var(--muted); line-height:1.7; margin-top:24px;">Our catalog is purposefully designed for film, TV, advertising, trailers, podcasts, and social campaigns. We approach songwriting with a cinematic lens, creating emotional arcs that editors and music supervisors can actually use.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="padding:32px; background:rgba(255,255,255,0.02); border-left:2px solid var(--gold);">
+          <h4 style="font-family:var(--cor); font-size:24px; color:var(--cream); margin-bottom:12px;">Why Authors of the Air?</h4>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--off);">
+            <li>✓ Emotional songwriting & cinematic arrangements</li>
+            <li>✓ Authentic indie sound (no sample packs)</li>
+            <li>✓ Clean rights, fast clearance direct from composer</li>
+            <li>✓ Custom cues delivered in 48 hours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="si" style="max-width:800px; text-align:center;">
+    <span class="s-eyebrow">Licensing</span>
+    <h2 class="s-title">License <em>Music</em></h2>
+    <p style="font-size:16px; color:var(--muted); margin-top:24px; margin-bottom:48px;">Need a custom cue or ready to license a track? Reach out directly.</p>
+
+    <div style="background:rgba(255,255,255,0.02); padding:48px; border:1px solid var(--line); border-radius:4px; text-align:left;">
+      <form action="mailto:hello@authorsoftheair.com" method="GET" enctype="text/plain">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;">
+          <input type="text" name="name" placeholder="Name" style="background:transparent; border:none; border-bottom:1px solid var(--muted); color:var(--cream); padding:12px 0; font-family:var(--sg); font-size:14px;" required>
+          <input type="email" name="email" placeholder="Email" style="background:transparent; border:none; border-bottom:1px solid var(--muted); color:var(--cream); padding:12px 0; font-family:var(--sg); font-size:14px;" required>
+        </div>
+        <div style="margin-bottom:24px;">
+          <input type="text" name="company" placeholder="Company / Project" style="width:100%; background:transparent; border:none; border-bottom:1px solid var(--muted); color:var(--cream); padding:12px 0; font-family:var(--sg); font-size:14px;">
+        </div>
+        <div style="margin-bottom:40px;">
+          <textarea name="scene" rows="3" placeholder="Tell us about the scene, mood, or placement type..." style="width:100%; background:transparent; border:none; border-bottom:1px solid var(--muted); color:var(--cream); padding:12px 0; font-family:var(--sg); font-size:14px; resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Sync Brief</button>
+      </form>
+      <div style="text-align:center; margin-top:32px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:2px;">
+        Or email: <a href="mailto:hello@authorsoftheair.com" style="color:var(--gold); text-decoration:none;">hello@authorsoftheair.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:60px 40px; border-top:1px solid var(--line); text-align:center;">
+  <div style="font-family:var(--cor); font-size:24px; color:var(--muted); margin-bottom:24px;">Authors of the Air</div>
+  <div style="display:flex; justify-content:center; gap:24px; margin-bottom:40px;">
+    <a href="#catalog" class="nav-l">Catalog</a>
+    <a href="maze.html" class="nav-l">The Maze</a>
+    <a href="dream.html" class="nav-l">The Dream</a>
+  </div>
+  <div style="font-size:10px; color:var(--muted); letter-spacing:1px; text-transform:uppercase;">
+    &copy; 2024 Authors of the Air. Original Music for Sync. All rights reserved.
+  </div>
+</footer>
+
+<!-- AUDIO -->
+<audio id="aud-anxiety" src="Audio/Anxiety.mp3" preload="none" loop></audio>
+<audio id="aud-two-way-street" src="Audio/Two%20Way%20Street.mp3" preload="none" loop></audio>
+<audio id="aud-secrets" src="Audio/Secrets.mp3" preload="none" loop></audio>
+<audio id="aud-skye-spirit" src="Audio/Skye%20Spirit.mp3" preload="none" loop></audio>
+<audio id="aud-bop" src="Audio/bop.mp3" preload="none" loop></audio>
+
+<script>
+// Scroll Progress
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('sp').style.width = (winScroll / height) * 100 + "%";
+
+  const nav = document.getElementById('nav');
+  if(winScroll > 50) nav.classList.add('solid');
+  else nav.classList.remove('solid');
+});
+
+// Audio Playback
+var currentAudio = null;
+var currentPlayBtn = null;
+
+function playTrack(audioId, btn) {
+  var aud = document.getElementById(audioId);
+  if (!aud) return;
+
+  if (currentAudio && currentAudio !== aud) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    if (currentPlayBtn) {
+      currentPlayBtn.textContent = '▶ Listen';
+      currentPlayBtn.classList.remove('btn-primary');
+      currentPlayBtn.classList.add('btn-secondary');
+    }
+  }
+
+  if (aud.paused) {
+    aud.play().catch(function(){});
+    btn.textContent = '■ Stop';
+    btn.classList.remove('btn-secondary');
+    btn.classList.add('btn-primary');
+    currentAudio = aud;
+    currentPlayBtn = btn;
+  } else {
+    aud.pause();
+    aud.currentTime = 0;
+    btn.textContent = '▶ Listen';
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-secondary');
+    currentAudio = null;
+    currentPlayBtn = null;
+  }
+}
+</script>
+</body>
+</html>
