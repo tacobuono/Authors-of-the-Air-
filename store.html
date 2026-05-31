@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Authors of the Air — Original Compositions for Sync Licensing</title>
+<meta name="description" content="Two composers. 100% original music. 48-hour custom cue turnaround. Direct licensing, no middleman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#060402;--void2:#0C0906;--void3:#120D09;
+  --cream:#F0E8D8;--off:#C8B898;--muted:#7A6A58;
+  --gold:#C8901A;--gold2:#E8AA30;--gold3:#FFD060;
+  --accent:rgba(200,144,26,.15);
+  --line:rgba(240,232,216,.06);
+  --cor:'Cormorant Garant',Georgia,serif;
+  --sg:'Space Grotesk',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:var(--void);color:var(--cream);font-family:var(--sg);font-weight:300;cursor:none;overflow-x:hidden;}
+a,button{cursor:none;}
+
+/* ══ CURSOR ══ */
+#cd{position:fixed;z-index:9999;pointer-events:none;width:5px;height:5px;border-radius:50%;background:var(--gold2);transform:translate(-50%,-50%);}
+#cr{position:fixed;z-index:9998;pointer-events:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(200,144,26,.3);transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+#cr.h{width:54px;height:54px;border-color:var(--gold);}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity:.022;}
+
+/* SCROLL PROGRESS */
+#sp{position:fixed;top:0;left:0;height:1px;z-index:9000;background:linear-gradient(90deg,var(--gold),var(--gold3));width:0;}
+
+/* ══ NAV ══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:800;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:linear-gradient(var(--void),transparent);transition:background .4s,border .3s;}
+#nav.solid{background:rgba(6,4,2,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
+.nav-left{display:flex;flex-direction:column;gap:1px;}
+.nav-brand{font-family:var(--cor);font-size:16px;font-weight:300;letter-spacing:4px;color:var(--cream);}
+.nav-sub{font-size:7px;letter-spacing:4px;text-transform:uppercase;color:rgba(200,144,26,.55);}
+.nav-right{display:flex;gap:28px;align-items:center;}
+.nav-l{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);background:none;border:none;transition:color .2s;}
+.nav-l:hover{color:var(--cream);}
+.nav-cta{font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:9px 20px;border:1px solid rgba(200,144,26,.3);color:var(--gold);background:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--void);}
+
+/* ══ HERO ══ */
+#hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;}
+#hero-cv{position:absolute;inset:0;width:100%;height:100%;}
+#hero-vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 10%,rgba(6,4,2,.96) 100%);}
+.hero-content{position:relative;z-index:4;padding:0 64px 72px;}
+.h-tag{font-size:8px;letter-spacing:7px;text-transform:uppercase;color:rgba(200,144,26,.55);display:block;margin-bottom:18px;}
+.h-title{font-family:var(--cor);font-size:clamp(52px,7.5vw,115px);font-weight:300;line-height:.86;letter-spacing:-1px;color:var(--cream);margin-bottom:20px;}
+.h-title em{font-style:italic;color:var(--gold2);}
+.h-sub{font-family:var(--cor);font-style:italic;font-size:clamp(15px,2vw,20px);color:rgba(240,232,216,.32);margin-bottom:36px;display:block;max-width:480px;line-height:1.6;}
+.h-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+.h-pill{font-size:7.5px;letter-spacing:2.5px;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(200,144,26,.2);color:rgba(200,144,26,.6);}
+.h-actions{display:flex;gap:12px;align-items:center;}
+.h-btn{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;padding:13px 28px;border:1px solid rgba(240,232,216,.18);color:rgba(240,232,216,.7);background:none;transition:all .3s;}
+.h-btn:hover{background:var(--cream);color:var(--void);}
+.h-btn.gold{border-color:var(--gold);color:var(--gold);}
+.h-btn.gold:hover{background:var(--gold);color:var(--void);}
+.hero-scroll{position:absolute;bottom:32px;right:52px;z-index:5;display:flex;align-items:center;gap:12px;}
+.hs-line{width:40px;height:1px;background:linear-gradient(var(--gold),transparent);animation:hsl 2s ease-in-out infinite;}
+@keyframes hsl{0%{width:10px;opacity:0;}60%{width:40px;opacity:.5;}100%{width:40px;opacity:0;}}
+.hs-txt{font-size:7px;letter-spacing:4px;text-transform:uppercase;color:rgba(240,232,216,.18);}
+
+/* ══ SECTION SYSTEM ══ */
+.section{padding:120px 0;position:relative;}
+.si{max-width:1360px;margin:0 auto;padding:0 64px;}
+.s-eyebrow{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:rgba(200,144,26,.55);display:block;margin-bottom:12px;}
+.s-title{font-family:var(--cor);font-size:clamp(36px,4.5vw,68px);font-weight:300;line-height:.9;letter-spacing:-1px;}
+.s-title em{font-style:italic;}
+.section-div{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0 64px;}
+
+/* ══ FILTER BAR ══ */
+#catalog{padding:80px 0 140px;}
+.filter-bar{display:flex;gap:0;margin-bottom:52px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.fb{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;padding:14px 22px;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;transition:all .25s;margin-bottom:-1px;}
+.fb:hover{color:var(--cream);}
+.fb.on{color:var(--gold);border-bottom-color:var(--gold);}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.fr-lbl{font-size:7.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:7px 0;margin-right:4px;align-self:center;}
+.fr-chip{font-size:7.5px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid var(--line);color:var(--muted);background:none;transition:all .2s;}
+.fr-chip:hover,.fr-chip.on{border-color:rgba(200,144,26,.4);color:var(--gold);background:rgba(200,144,26,.06);}
+.track-count{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:32px;}
+.track-count span{color:var(--gold);}
+
+/* ══ TRACK CARDS ══ */
+#track-grid{display:flex;flex-direction:column;gap:1px;}
+.tcard{display:grid;grid-template-columns:44px 1fr auto;gap:0;align-items:center;border-bottom:1px solid var(--line);transition:background .25s;position:relative;overflow:hidden;}
+.tcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background .3s;}
+.tcard:hover{background:rgba(200,144,26,.03);}
+.tc-num{font-family:var(--cor);font-style:italic;font-size:13px;color:rgba(240,232,216,.18);padding:28px 16px 28px 0;text-align:right;}
+.tc-main{padding:24px 28px 24px 0;min-width:0;}
+.tc-title{font-family:var(--cor);font-size:28px;font-weight:300;color:var(--cream);letter-spacing:-.3px;margin-bottom:8px;display:flex;align-items:center;gap:14px;}
+.tc-title-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tc-new{font-size:6.5px;letter-spacing:3px;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(200,144,26,.4);color:var(--gold);white-space:nowrap;}
+.tc-meta{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.tc-meta-item{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.tc-meta-item::before{content:'';width:4px;height:4px;border-radius:50%;}
+.tc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.tc-tag{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line);color:var(--muted);}
+.tc-actions{display:flex;align-items:center;gap:8px;padding:0 0 0 24px;flex-shrink:0;}
+.tc-play{width:38px;height:38px;border-radius:50%;border:1px solid rgba(200,144,26,.25);background:none;color:var(--gold);font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .25s;}
+.tc-play:hover,.tc-play.playing{background:var(--gold);color:var(--void);border-color:var(--gold);}
+.tc-lic{font-size:7.5px;letter-spacing:2.5px;text-transform:uppercase;padding:9px 18px;border:1px solid var(--line);color:var(--muted);background:none;transition:all .2s;white-space:nowrap;}
+.tc-lic:hover{border-color:rgba(200,144,26,.5);color:var(--gold);}
+.tc-stems{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,144,26,.4);white-space:nowrap;}
+/* Audio waveform visual */
+.tc-wave{display:flex;align-items:center;gap:2px;height:24px;margin-left:12px;}
+.tw-bar{width:2px;border-radius:1px;background:rgba(200,144,26,.25);transition:background .2s;}
+.tcard:hover .tw-bar,.tcard.playing .tw-bar{background:rgba(200,144,26,.5);}
+.tcard.playing .tw-bar{animation:waveAnim .6s ease-in-out infinite alternate;}
+.tcard.playing .tw-bar:nth-child(2){animation-delay:.1s;}
+.tcard.playing .tw-bar:nth-child(3){animation-delay:.2s;}
+.tcard.playing .tw-bar:nth-child(4){animation-delay:.05s;}
+.tcard.playing .tw-bar:nth-child(5){animation-delay:.15s;}
+@keyframes waveAnim{from{transform:scaleY(.4);}to{transform:scaleY(1);}}
+
+/* ══ ABOUT / STORY ══ */
+#story{background:var(--void2);}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.story-left{}
+.story-right{position:relative;}
+.story-cv-wrap{aspect-ratio:4/5;position:relative;overflow:hidden;}
+#story-cv{width:100%;height:100%;display:block;}
+.story-caption{position:absolute;bottom:0;left:0;right:0;padding:28px;background:linear-gradient(transparent,rgba(6,4,2,.95));font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,232,216,.3);}
+.story-body{font-family:var(--cor);font-style:italic;font-size:17px;line-height:1.9;color:rgba(240,232,216,.45);margin:22px 0 32px;}
+.story-stats{display:flex;gap:40px;margin-bottom:36px;}
+.stat{display:flex;flex-direction:column;gap:4px;}
+.stat-n{font-family:var(--cor);font-size:48px;font-weight:300;color:var(--gold2);line-height:1;}
+.stat-l{font-size:7.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.story-quote{font-family:var(--cor);font-style:italic;font-size:22px;font-weight:300;color:rgba(240,232,216,.5);border-left:2px solid var(--gold);padding-left:20px;line-height:1.5;margin-bottom:36px;}
+
+/* ══ FEATURES ══ */
+#features{background:var(--void);}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;}
+.feat{padding:40px 32px;border:1px solid var(--line);position:relative;overflow:hidden;transition:background .3s,border-color .3s;}
+.feat:hover{background:rgba(200,144,26,.04);border-color:rgba(200,144,26,.15);}
+.feat-icon{font-size:22px;margin-bottom:18px;display:block;}
+.feat-title{font-family:var(--cor);font-size:22px;font-weight:300;color:var(--cream);margin-bottom:10px;}
+.feat-body{font-size:11.5px;line-height:1.9;color:var(--muted);}
+.feat-line{position:absolute;top:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .4s cubic-bezier(.22,1,.36,1);}
+.feat:hover .feat-line{transform:scaleX(1);}
+
+/* ══ EXPERIENCES ══ */
+#experiences{background:var(--void2);}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:64px;}
+.exp-card{position:relative;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:36px;}
+#exp-cv-dream{position:absolute;inset:0;width:100%;height:100%;}
+#exp-cv-maze{position:absolute;inset:0;width:100%;height:100%;}
+.exp-overlay{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(6,4,2,.96));}
+.exp-content{position:relative;z-index:2;}
+.exp-eyebrow{font-size:7.5px;letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:8px;opacity:.7;}
+.exp-name{font-family:var(--cor);font-size:32px;font-weight:300;color:var(--cream);margin-bottom:6px;}
+.exp-desc{font-size:11px;line-height:1.8;color:rgba(240,232,216,.4);margin-bottom:20px;max-width:320px;}
+.exp-btn{font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:10px 22px;border:1px solid rgba(240,232,216,.2);color:rgba(240,232,216,.65);background:none;transition:all .3s;}
+.exp-btn:hover{background:var(--cream);color:var(--void);}
+
+/* ══ CONTACT ══ */
+#contact{background:var(--void);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-form{display:flex;flex-direction:column;gap:2px;}
+.cf-input{padding:14px 18px;background:rgba(240,232,216,.025);border:1px solid var(--line);color:var(--cream);font-family:var(--sg);font-size:12px;outline:none;transition:border-color .3s;}
+.cf-input::placeholder{color:var(--muted);}
+.cf-input:focus{border-color:rgba(200,144,26,.4);}
+.cf-select{appearance:none;background:rgba(240,232,216,.025) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(200,144,26,.4)'/%3E%3C/svg%3E") right 14px center no-repeat;padding-right:36px;}
+.cf-submit{padding:15px;background:rgba(200,144,26,.1);border:1px solid rgba(200,144,26,.3);color:var(--gold);font-size:8.5px;letter-spacing:3px;text-transform:uppercase;transition:all .3s;}
+.cf-submit:hover{background:var(--gold);color:var(--void);}
+.contact-info{display:flex;flex-direction:column;gap:32px;}
+.ci-item{padding-bottom:28px;border-bottom:1px solid var(--line);}
+.ci-label{font-size:7.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;}
+.ci-value{font-family:var(--cor);font-size:20px;font-weight:300;color:var(--cream);}
+.ci-note{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6;}
+.ci-pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:7.5px;letter-spacing:2.5px;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(200,144,26,.2);color:rgba(200,144,26,.7);}
+.ci-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:cip 2s ease-in-out infinite;}
+@keyframes cip{0%,100%{opacity:.3;transform:scale(.6);}50%{opacity:1;transform:scale(1);}}
+
+/* ══ FOOTER ══ */
+footer{padding:64px 64px 32px;border-top:1px solid var(--line);}
+.foot-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.fb-name{font-family:var(--cor);font-size:20px;font-weight:300;letter-spacing:4px;display:block;margin-bottom:5px;}
+.fb-tag{font-family:var(--cor);font-style:italic;font-size:12px;color:var(--muted);margin-bottom:16px;display:block;}
+.fb-note{font-size:11px;line-height:2;color:var(--muted);}
+.ft{font-size:7.5px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.flinks a{font-size:11px;color:var(--muted);transition:color .2s;}
+.flinks a:hover{color:var(--cream);}
+.foot-bot{display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line);}
+.fc{font-size:8.5px;color:rgba(240,232,216,.15);}
+
+/* ══ REVEAL ══ */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);}
+.rv.in{opacity:1;transform:none;}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}
+.rv-l{opacity:0;transform:translateX(-20px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);}
+.rv-l.in{opacity:1;transform:none;}
+.rv-r{opacity:0;transform:translateX(20px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);}
+.rv-r.in{opacity:1;transform:none;}
+
+/* MARQUEE */
+.marquee{padding:22px 0;background:var(--void2);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.mq-track{display:flex;white-space:nowrap;animation:mqScroll 32s linear infinite;}
+.mq-track span{font-family:var(--cor);font-style:italic;font-size:18px;color:rgba(240,232,216,.1);padding:0 48px;}
+.mq-track span b{color:rgba(200,144,26,.25);font-weight:300;}
+@keyframes mqScroll{to{transform:translateX(-50%);}}
+
+@media(max-width:1024px){.story-grid,.contact-grid{grid-template-columns:1fr;}.features-grid{grid-template-columns:1fr 1fr;}.exp-grid{grid-template-columns:1fr;}}
+@media(max-width:768px){#nav{padding:0 24px;}.si{padding:0 24px;}.section{padding:80px 0;}.hero-content{padding:0 28px 56px;}.h-title{font-size:clamp(44px,10vw,80px);}.features-grid{grid-template-columns:1fr;}.foot-grid{grid-template-columns:1fr;}.tcard{grid-template-columns:32px 1fr;}.tc-actions{display:none;}.section-div{margin:0 24px;}footer{padding:48px 24px 24px;}}
+</style>
+</head>
+<body>
+
+<div id="cd"></div><div id="cr"></div>
+<div id="sp"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-left">
+    <span class="nav-brand">Authors of the Air</span>
+    <span class="nav-sub">Sync Licensing · Dallas</span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-l" onclick="smooth('catalog')">Catalog</button>
+    <button class="nav-l" onclick="smooth('story')">About</button>
+    <button class="nav-l" onclick="smooth('experiences')">Experiences</button>
+    <button class="nav-cta" onclick="smooth('contact')">License a Track</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <canvas id="hero-cv"></canvas>
+  <div id="hero-vign"></div>
+  <div class="hero-content">
+    <span class="h-tag">Original Compositions — Direct Licensing</span>
+    <h1 class="h-title">Music that lives<br>in the <em>moment.</em></h1>
+    <span class="h-sub">Two composers writing for sync. 100% original — no samples, no loops. Every track built to land in picture.</span>
+    <div class="h-pills">
+      <span class="h-pill">All Genres</span>
+      <span class="h-pill">Stems Available</span>
+      <span class="h-pill">48h Custom Cues</span>
+      <span class="h-pill">Direct to Composer</span>
+    </div>
+    <div class="h-actions">
+      <button class="h-btn gold" onclick="smooth('catalog')">Browse the Catalog</button>
+      <button class="h-btn" onclick="smooth('contact')">License Inquiry</button>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hs-txt">Scroll</div><div class="hs-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mq-track">
+    <span>Original Compositions</span><span><b>·</b></span><span>Sync Licensing</span><span><b>·</b></span>
+    <span>48h Custom Cues</span><span><b>·</b></span><span>Direct from the Composer</span><span><b>·</b></span>
+    <span>100% No Samples</span><span><b>·</b></span><span>Dallas, TX</span><span><b>·</b></span>
+    <span>Original Compositions</span><span><b>·</b></span><span>Sync Licensing</span><span><b>·</b></span>
+    <span>48h Custom Cues</span><span><b>·</b></span><span>Direct from the Composer</span><span><b>·</b></span>
+    <span>100% No Samples</span><span><b>·</b></span><span>Dallas, TX</span><span><b>·</b></span>
+  </div>
+</div>
+
+<!-- ══ CATALOG ══ -->
+<section id="catalog" class="section">
+  <div class="si">
+    <span class="s-eyebrow rv">The Catalog</span>
+    <h2 class="s-title rv d1">Five tracks.<br><em>All original.</em></h2>
+    <p style="font-family:var(--cor);font-style:italic;font-size:15px;color:var(--muted);margin-top:14px;margin-bottom:48px;" class="rv d2">Built for TV, film, advertising, and trailers. Every track available for immediate non-exclusive licensing.</p>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar rv d3" id="filter-bar">
+      <button class="fb on" onclick="filterCat(this,'all')">All Tracks</button>
+      <button class="fb" onclick="filterCat(this,'vocal')">Vocal</button>
+      <button class="fb" onclick="filterCat(this,'instrumental')">Instrumental</button>
+      <button class="fb" onclick="filterCat(this,'stems')">Stems Available</button>
+    </div>
+
+    <div class="filter-row rv">
+      <span class="fr-lbl">Mood</span>
+      <button class="fr-chip" onclick="toggleChip(this)">Emotional</button>
+      <button class="fr-chip" onclick="toggleChip(this)">Cinematic</button>
+      <button class="fr-chip" onclick="toggleChip(this)">High Energy</button>
+      <button class="fr-chip" onclick="toggleChip(this)">Intimate</button>
+      <button class="fr-chip" onclick="toggleChip(this)">Dark</button>
+      <button class="fr-chip" onclick="toggleChip(this)">Uplifting</button>
+    </div>
+
+    <p class="track-count rv"><span id="track-count-n">5</span> tracks</p>
+
+    <!-- TRACK GRID -->
+    <div id="track-grid">
+
+      <div class="tcard rv" data-cat="vocal" data-stems="true" data-mood="emotional dark">
+        <div class="tc-num">01</div>
+        <div class="tc-main">
+          <div class="tc-title">
+            <span class="tc-title-txt">Anxiety</span>
+            <span class="tc-new">New</span>
+          </div>
+          <div class="tc-meta">
+            <span class="tc-meta-item" style="--dc:rgba(255,80,60,.6);">Vocal + Instr.</span>
+            <span class="tc-meta-item">120 BPM</span>
+            <span class="tc-meta-item">D Minor</span>
+            <span class="tc-meta-item">3:45</span>
+          </div>
+          <div class="tc-tags">
+            <span class="tc-tag">tension</span><span class="tc-tag">psychological</span><span class="tc-tag">drama</span><span class="tc-tag">character</span>
+          </div>
+        </div>
+        <div class="tc-actions">
+          <div class="tc-wave"><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:18px"></div><div class="tw-bar" style="height:14px"></div><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:12px"></div></div>
+          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-anxiety')" title="Preview">▶</button>
+          <div class="tc-stems">Stems ✓</div>
+          <button class="tc-lic" onclick="openLicModal('Anxiety')">License →</button>
+        </div>
+      </div>
+
+      <div class="tcard rv d1" data-cat="vocal" data-stems="true" data-mood="emotional cinematic">
+        <div class="tc-num">02</div>
+        <div class="tc-main">
+          <div class="tc-title"><span class="tc-title-txt">Two Way Street</span></div>
+          <div class="tc-meta">
+            <span class="tc-meta-item">Vocal + Instr.</span>
+            <span class="tc-meta-item">98 BPM</span>
+            <span class="tc-meta-item">G Major</span>
+            <span class="tc-meta-item">4:12</span>
+          </div>
+          <div class="tc-tags">
+            <span class="tc-tag">relationship</span><span class="tc-tag">narrative</span><span class="tc-tag">drama</span><span class="tc-tag">emotional</span>
+          </div>
+        </div>
+        <div class="tc-actions">
+          <div class="tc-wave"><div class="tw-bar" style="height:14px"></div><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:16px"></div><div class="tw-bar" style="height:8px"></div></div>
+          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-two-way-street')" title="Preview">▶</button>
+          <div class="tc-stems">Stems ✓</div>
+          <button class="tc-lic" onclick="openLicModal('Two Way Street')">License →</button>
+        </div>
+      </div>
+
+      <div class="tcard rv d2" data-cat="vocal" data-stems="true" data-mood="dark intimate">
+        <div class="tc-num">03</div>
+        <div class="tc-main">
+          <div class="tc-title"><span class="tc-title-txt">Secrets</span></div>
+          <div class="tc-meta">
+            <span class="tc-meta-item">Vocal</span>
+            <span class="tc-meta-item">75 BPM</span>
+            <span class="tc-meta-item">A Minor</span>
+            <span class="tc-meta-item">3:58</span>
+          </div>
+          <div class="tc-tags">
+            <span class="tc-tag">mystery</span><span class="tc-tag">intimate</span><span class="tc-tag">suspense</span><span class="tc-tag">reveal</span>
+          </div>
+        </div>
+        <div class="tc-actions">
+          <div class="tc-wave"><div class="tw-bar" style="height:8px"></div><div class="tw-bar" style="height:16px"></div><div class="tw-bar" style="height:12px"></div><div class="tw-bar" style="height:18px"></div><div class="tw-bar" style="height:10px"></div></div>
+          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-secrets')" title="Preview">▶</button>
+          <div class="tc-stems">Stems ✓</div>
+          <button class="tc-lic" onclick="openLicModal('Secrets')">License →</button>
+        </div>
+      </div>
+
+      <div class="tcard rv d3" data-cat="instrumental" data-stems="false" data-mood="cinematic uplifting">
+        <div class="tc-num">04</div>
+        <div class="tc-main">
+          <div class="tc-title"><span class="tc-title-txt">Skye Spirit</span></div>
+          <div class="tc-meta">
+            <span class="tc-meta-item">Instrumental</span>
+            <span class="tc-meta-item">88 BPM</span>
+            <span class="tc-meta-item">E Major</span>
+            <span class="tc-meta-item">4:30</span>
+          </div>
+          <div class="tc-tags">
+            <span class="tc-tag">cinematic</span><span class="tc-tag">spiritual</span><span class="tc-tag">ascent</span><span class="tc-tag">landscape</span>
+          </div>
+        </div>
+        <div class="tc-actions">
+          <div class="tc-wave"><div class="tw-bar" style="height:12px"></div><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:16px"></div><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:18px"></div></div>
+          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-skye-spirit')" title="Preview">▶</button>
+          <div class="tc-stems" style="opacity:.3">No Stems</div>
+          <button class="tc-lic" onclick="openLicModal('Skye Spirit')">License →</button>
+        </div>
+      </div>
+
+      <div class="tcard rv d4" data-cat="instrumental" data-stems="true" data-mood="high-energy uplifting">
+        <div class="tc-num">05</div>
+        <div class="tc-main">
+          <div class="tc-title"><span class="tc-title-txt">Bop</span></div>
+          <div class="tc-meta">
+            <span class="tc-meta-item">Instrumental</span>
+            <span class="tc-meta-item">140 BPM</span>
+            <span class="tc-meta-item">C Major</span>
+            <span class="tc-meta-item">2:58</span>
+          </div>
+          <div class="tc-tags">
+            <span class="tc-tag">energy</span><span class="tc-tag">fun</span><span class="tc-tag">advertising</span><span class="tc-tag">motion</span>
+          </div>
+        </div>
+        <div class="tc-actions">
+          <div class="tc-wave"><div class="tw-bar" style="height:20px"></div><div class="tw-bar" style="height:14px"></div><div class="tw-bar" style="height:18px"></div><div class="tw-bar" style="height:10px"></div><div class="tw-bar" style="height:16px"></div></div>
+          <button class="tc-play" onclick="toggleTrackPlay(this,'aud-bop')" title="Preview">▶</button>
+          <div class="tc-stems">Stems ✓</div>
+          <button class="tc-lic" onclick="openLicModal('Bop')">License →</button>
+        </div>
+      </div>
+
+    </div><!-- end track-grid -->
+
+    <p style="margin-top:48px;font-family:var(--cor);font-style:italic;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:32px;" class="rv">Need something specific? We write custom cues to brief — 48h turnaround. <button onclick="smooth('contact')" style="background:none;border:none;color:var(--gold);font-family:var(--cor);font-style:italic;font-size:14px;text-decoration:underline;text-underline-offset:4px;">Tell us what you need →</button></p>
+  </div>
+</section>
+
+<div class="section-div"></div>
+
+<!-- ══ ABOUT ══ -->
+<section id="story" class="section">
+  <div class="si">
+    <div class="story-grid">
+      <div>
+        <span class="s-eyebrow rv-l">The Composers</span>
+        <h2 class="s-title rv-l d1">Two people.<br><em>One sound.</em></h2>
+        <p class="story-body rv-l d2">We write music for picture because we believe in the moment when a piece of music makes a scene real. Every track we release is 100% original — written, arranged, produced, and owned by us. No middleman, no catalog, no corporate machine.</p>
+        <div class="story-stats rv-l d3">
+          <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Original</span></div>
+          <div class="stat"><span class="stat-n">48h</span><span class="stat-l">Custom cue turnaround</span></div>
+          <div class="stat"><span class="stat-n">0</span><span class="stat-l">Middlemen</span></div>
+        </div>
+        <blockquote class="story-quote rv-l d4">"We write the version where everything clicks — melody, texture, tension, release."</blockquote>
+        <button class="h-btn gold rv-l" onclick="smooth('contact')">Work With Us →</button>
+      </div>
+      <div class="rv-r">
+        <div class="story-cv-wrap">
+          <canvas id="story-cv"></canvas>
+          <div class="story-caption">AOTA · Dallas, TX · Recording Studio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-div"></div>
+
+<!-- ══ FEATURES ══ -->
+<section id="features" class="section">
+  <div class="si">
+    <span class="s-eyebrow rv">Why Direct?</span>
+    <h2 class="s-title rv d1">Everything you need.<br><em>Nothing in the way.</em></h2>
+    <div class="features-grid" style="margin-top:64px;">
+      <div class="feat rv d1"><div class="feat-line"></div><span class="feat-icon">🎯</span><div class="feat-title">Direct to Composer</div><p class="feat-body">You talk to the person who wrote the music. No A&R layers, no label approval, no licensing desk. Fast answers, fast clearance.</p></div>
+      <div class="feat rv d2"><div class="feat-line"></div><span class="feat-icon">⚡</span><div class="feat-title">48h Custom Cues</div><p class="feat-body">Need something to brief? Give us the scene, the feel, the tempo. We deliver a custom original cue within 48 hours.</p></div>
+      <div class="feat rv d3"><div class="feat-line"></div><span class="feat-icon">🎵</span><div class="feat-title">100% Original</div><p class="feat-body">Every note written from scratch. No samples, no loops, no licensed elements buried inside. Clean chain of title, every time.</p></div>
+      <div class="feat rv d4"><div class="feat-line"></div><span class="feat-icon">🎛</span><div class="feat-title">Stems Included</div><p class="feat-body">Most tracks come with stems: vocals, instruments, full mix. You edit for picture without losing the feeling of the original.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-div"></div>
+
+<!-- ══ EXPERIENCES ══ -->
+<section id="experiences" class="section">
+  <div class="si" style="margin-bottom:0;">
+    <span class="s-eyebrow rv">Catalog Experiences</span>
+    <h2 class="s-title rv d1">Two ways to<br><em>explore the music.</em></h2>
+    <p style="font-family:var(--cor);font-style:italic;font-size:15px;color:var(--muted);margin-top:14px;margin-bottom:52px;" class="rv d2">We built two immersive experiences for supervisors who want more than a Spotify playlist.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card rv-l">
+      <canvas id="exp-cv-dream"></canvas>
+      <div class="exp-overlay"></div>
+      <div class="exp-content">
+        <span class="exp-eyebrow" style="color:rgba(200,180,120,.7);">Studio Experience</span>
+        <div class="exp-name">The Dream</div>
+        <p class="exp-desc">Scroll into the studio. Five panels, five worlds. Each track lives in its own visual space.</p>
+        <button class="exp-btn" onclick="window.location='dream.html'">Enter →</button>
+      </div>
+    </div>
+    <div class="exp-card rv-r">
+      <canvas id="exp-cv-maze"></canvas>
+      <div class="exp-overlay"></div>
+      <div class="exp-content">
+        <span class="exp-eyebrow" style="color:rgba(180,140,255,.7);">3D Exploration</span>
+        <div class="exp-name">The Maze</div>
+        <p class="exp-desc">A 3D raycaster maze hiding five songs behind locked doors. Walk toward the glow. Follow the ghost.</p>
+        <button class="exp-btn" onclick="window.location='maze.html'">Enter →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-div" style="margin-top:0;"></div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="section">
+  <div class="si">
+    <div class="contact-grid">
+      <div>
+        <span class="s-eyebrow rv">License / Inquire</span>
+        <h2 class="s-title rv d1">Let's put it<br><em>in picture.</em></h2>
+        <p style="font-family:var(--cor);font-style:italic;font-size:15px;color:var(--muted);margin:16px 0 36px;line-height:1.8;" class="rv d2">Send us the brief — scene description, mood, tempo, placement type — and we respond within the day. No licensing desk, no forms, just us.</p>
+        <form class="contact-form rv d3" onsubmit="return false;">
+          <input class="cf-input" type="text" placeholder="Your Name">
+          <input class="cf-input" type="email" placeholder="Email Address">
+          <input class="cf-input" type="text" placeholder="Production / Company (optional)">
+          <select class="cf-input cf-select">
+            <option value="" disabled selected>Track or Inquiry Type</option>
+            <option>Anxiety</option>
+            <option>Two Way Street</option>
+            <option>Secrets</option>
+            <option>Skye Spirit</option>
+            <option>Bop</option>
+            <option>Custom Cue (48h turnaround)</option>
+            <option>Multiple Tracks / Catalog Access</option>
+          </select>
+          <textarea class="cf-input" rows="4" placeholder="Describe the scene, placement type, or what you need..."></textarea>
+          <button class="cf-submit">Send Inquiry →</button>
+        </form>
+      </div>
+      <div class="contact-info rv-r">
+        <div class="ci-item">
+          <span class="ci-label">Direct Email</span>
+          <div class="ci-value">hello@authorsoftheair.com</div>
+          <p class="ci-note">We respond to all licensing inquiries within 24 hours.</p>
+        </div>
+        <div class="ci-item">
+          <span class="ci-label">Custom Cues</span>
+          <div class="ci-value">48h Turnaround</div>
+          <p class="ci-note">Send us your brief. We write an original composition to your exact spec and deliver within 48 hours.</p>
+          <div class="ci-pill"><div class="ci-dot"></div>Currently accepting briefs</div>
+        </div>
+        <div class="ci-item">
+          <span class="ci-label">License Types</span>
+          <div class="ci-value">All Available</div>
+          <p class="ci-note">Non-exclusive sync · Exclusive sync · Full buyout · TV/Film/Ad/Trailer · Gratis for short film / festival</p>
+        </div>
+        <div class="ci-item" style="border:none;">
+          <span class="ci-label">Based in</span>
+          <div class="ci-value">Dallas, TX</div>
+          <p class="ci-note">Writing for US and international placements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div><span class="fb-name">Authors of the Air</span><span class="fb-tag">"Music that lives in the moment."</span><div class="fb-note">Original sync licensing compositions.<br>Dallas, TX · hello@authorsoftheair.com<br>48h custom cue turnaround · All rights available</div></div>
+    <div><div class="ft">Catalog</div><ul class="flinks"><li><a href="#">Anxiety</a></li><li><a href="#">Two Way Street</a></li><li><a href="#">Secrets</a></li><li><a href="#">Skye Spirit</a></li><li><a href="#">Bop</a></li></ul></div>
+    <div><div class="ft">Experiences</div><ul class="flinks"><li><a href="dream.html">The Dream</a></li><li><a href="maze.html">The Maze</a></li><li><a href="#story">About</a></li><li><a href="#contact">License</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><span class="fc">© 2026 Authors of the Air. Dallas, TX. All compositions 100% original.</span><span class="fc">Direct licensing — no middleman.</span></div>
+</footer>
+
+<!-- LICENSE MODAL -->
+<div id="lic-modal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);z-index:900;display:none;align-items:center;justify-content:center;padding:24px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#0C0906;border:1px solid rgba(200,144,26,.14);max-width:480px;width:100%;padding:44px;position:relative;">
+    <button onclick="document.getElementById('lic-modal').style.display='none'" style="position:absolute;top:14px;right:14px;background:none;border:1px solid rgba(240,232,216,.08);color:rgba(240,232,216,.35);width:28px;height:28px;font-size:14px;cursor:none;">×</button>
+    <p style="font-size:7.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,144,26,.5);margin-bottom:10px;">License Track</p>
+    <h3 id="lic-track-name" style="font-family:var(--cor);font-size:30px;font-weight:300;color:var(--cream);margin-bottom:12px;"></h3>
+    <p style="font-size:11.5px;line-height:1.9;color:var(--muted);margin-bottom:24px;">Direct from the composer. 100% original. Reply within 24 hours.</p>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:22px;">
+      <div style="display:flex;justify-content:space-between;padding:13px 16px;background:rgba(240,232,216,.02);border:1px solid var(--line);cursor:none;" class="lo">
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cream);">Non-Exclusive Sync</span>
+        <span style="font-size:10px;color:var(--muted);">Fastest clearance</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:13px 16px;background:rgba(240,232,216,.02);border:1px solid var(--line);">
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cream);">Exclusive Sync</span>
+        <span style="font-size:10px;color:var(--muted);">By arrangement</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:13px 16px;background:rgba(240,232,216,.02);border:1px solid var(--line);">
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cream);">Custom Cue · 48h</span>
+        <span style="font-size:10px;color:var(--muted);">To your brief</span>
+      </div>
+    </div>
+    <button onclick="window.location='mailto:hello@authorsoftheair.com?subject=License%20Inquiry%3A%20'+encodeURIComponent(document.getElementById('lic-track-name').textContent)" style="width:100%;padding:15px;background:rgba(200,144,26,.1);border:1px solid rgba(200,144,26,.3);color:var(--gold);font-size:8.5px;letter-spacing:3px;text-transform:uppercase;transition:all .3s;">Contact Us to License →</button>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="aud-anxiety"        src="Audio/Anxiety.mp3"        preload="none" loop></audio>
+<audio id="aud-two-way-street" src="Audio/Two%20Way%20Street.mp3" preload="none" loop></audio>
+<audio id="aud-secrets"        src="Audio/Secrets.mp3"        preload="none" loop></audio>
+<audio id="aud-skye-spirit"    src="Audio/Skye%20Spirit.mp3"    preload="none" loop></audio>
+<audio id="aud-bop"            src="Audio/bop.mp3"            preload="none" loop></audio>
+
+<script>
+/* CURSOR */
+var cd=document.getElementById('cd'),cr=document.getElementById('cr');
+var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+document.querySelectorAll('a,button,.tcard,.feat,.exp-card,.lo,.ci-item').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cr.classList.add('h');});el.addEventListener('mouseleave',function(){cr.classList.remove('h');});
+});
+(function rL(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(rL);})();
+function smooth(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+/* SCROLL */
+window.addEventListener('scroll',function(){
+  var sy=window.scrollY;
+  document.getElementById('sp').style.width=(sy/(document.body.scrollHeight-innerHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('solid',sy>60);
+},{passive:true});
+
+/* HERO CANVAS */
+var hCv=document.getElementById('hero-cv'),hCtx=hCv.getContext('2d');
+var hStars=[];for(var i=0;i<120;i++)hStars.push({x:Math.random(),y:Math.random(),s:.4+Math.random(),a:Math.random()*.5,ph:Math.random()*Math.PI*2});
+var hDust=[];for(var i=0;i<30;i++)hDust.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0003,vy:-.0004-Math.random()*.0004,a:Math.random()*.04,ph:Math.random()*Math.PI*2});
+var hT=0;
+function resizeH(){hCv.width=innerWidth;hCv.height=innerHeight;}
+resizeH();window.addEventListener('resize',resizeH,{passive:true});
+(function hLoop(){
+  hCtx.clearRect(0,0,hCv.width,hCv.height);
+  var bg=hCtx.createLinearGradient(0,0,0,hCv.height);
+  bg.addColorStop(0,'#070503');bg.addColorStop(.45,'#0C0806');bg.addColorStop(1,'#060402');
+  hCtx.fillStyle=bg;hCtx.fillRect(0,0,hCv.width,hCv.height);
+  // Light cone (warm amber spotlight)
+  var lX=hCv.width*.36;
+  var cone=hCtx.createRadialGradient(lX,0,0,lX,hCv.height*.6,hCv.height*.55);
+  cone.addColorStop(0,'rgba(200,140,40,.28)');cone.addColorStop(.3,'rgba(180,100,20,.1)');cone.addColorStop(.7,'rgba(140,70,10,.03)');cone.addColorStop(1,'rgba(0,0,0,0)');
+  hCtx.fillStyle=cone;hCtx.beginPath();hCtx.moveTo(lX,0);hCtx.lineTo(lX-hCv.height*.5,hCv.height*.72);hCtx.lineTo(lX+hCv.height*.5,hCv.height*.72);hCtx.closePath();hCtx.fill();
+  // Stars
+  hStars.forEach(function(s){var a=s.a*(Math.sin(hT*.4+s.ph)*.35+.65);hCtx.beginPath();hCtx.arc(s.x*hCv.width,s.y*hCv.height,s.s,0,Math.PI*2);hCtx.fillStyle='rgba(240,220,180,'+a+')';hCtx.fill();});
+  // Dust
+  hDust.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.y<0){p.y=1;p.x=Math.random();}if(p.x<0||p.x>1)p.x=Math.random();var a=p.a*(Math.sin(hT*.3+p.ph)*.4+.6);hCtx.beginPath();hCtx.arc(p.x*hCv.width,p.y*hCv.height,.5,0,Math.PI*2);hCtx.fillStyle='rgba(200,160,80,'+a+')';hCtx.fill();});
+  // Cinematic grade
+  hCtx.fillStyle='rgba(30,15,0,.1)';hCtx.fillRect(0,0,hCv.width,hCv.height);
+  hT+=.012;requestAnimationFrame(hLoop);
+})();
+
+/* STORY CANVAS */
+var sCv=document.getElementById('story-cv'),sCtx=sCv.getContext('2d'),sT=0;
+function resizeSt(){sCv.width=sCv.offsetWidth;sCv.height=sCv.offsetHeight;}
+setTimeout(resizeSt,100);window.addEventListener('resize',resizeSt,{passive:true});
+(function sLoop(){
+  if(!sCv.width)return requestAnimationFrame(sLoop);
+  var W=sCv.width,H=sCv.height;sT+=.01;
+  sCtx.fillStyle='rgba(6,4,2,1)';sCtx.fillRect(0,0,W,H);
+  // Warm studio light
+  var lg=sCtx.createRadialGradient(W*.42,0,0,W*.42,H*.6,H*.55);
+  lg.addColorStop(0,'rgba(255,200,80,.22)');lg.addColorStop(.35,'rgba(200,120,30,.08)');lg.addColorStop(1,'rgba(0,0,0,0)');
+  sCtx.fillStyle=lg;sCtx.fillRect(0,0,W,H);
+  // Acoustic panels
+  for(var r=0;r<4;r++)for(var c=0;c<6;c++){var shade=14+r;sCtx.fillStyle='rgba('+shade+','+(shade*.7)+','+(shade*.4)+',1)';sCtx.fillRect(c*(W/6)+1,H*.08+r*(H*.14)+1,W/6-2,H*.14-2);sCtx.strokeStyle='rgba(255,255,255,.018)';sCtx.lineWidth=.5;sCtx.strokeRect(c*(W/6)+1,H*.08+r*(H*.14)+1,W/6-2,H*.14-2);}
+  // Faders
+  for(var fi=0;fi<18;fi++){var fx=W*.1+fi*(W*.8/18);var fh=.2+Math.sin(fi*1.4+sT*.15)*.22;sCtx.fillStyle='rgba(8,6,3,1)';sCtx.fillRect(fx,H*.65,W*.035,H*.25);sCtx.fillStyle='rgba(160,140,110,.8)';sCtx.fillRect(fx-W*.004,H*.65+H*.25*(1-fh)-H*.028,W*.043,H*.028);}
+  // Monitor glow
+  var mg=sCtx.createRadialGradient(W*.5,H*.4,0,W*.5,H*.4,W*.35);mg.addColorStop(0,'rgba(15,60,140,.18)');mg.addColorStop(1,'rgba(0,0,0,0)');sCtx.fillStyle=mg;sCtx.fillRect(0,0,W,H);
+  // Silhouettes
+  sCtx.fillStyle='rgba(4,3,2,1)';sCtx.beginPath();sCtx.ellipse(W*.3,H*.6,W*.05,H*.12,-.08,0,Math.PI*2);sCtx.fill();sCtx.beginPath();sCtx.ellipse(W*.31,H*.48,W*.028,H*.036,0,0,Math.PI*2);sCtx.fill();
+  sCtx.fillStyle='rgba(3,2,1,1)';sCtx.beginPath();sCtx.ellipse(W*.65,H*.55,W*.048,H*.13,.05,0,Math.PI*2);sCtx.fill();sCtx.beginPath();sCtx.ellipse(W*.66,H*.41,W*.026,H*.034,.08,0,Math.PI*2);sCtx.fill();
+  // Cinematic grade
+  sCtx.fillStyle='rgba(30,15,0,.1)';sCtx.fillRect(0,0,W,H);
+  requestAnimationFrame(sLoop);
+})();
+
+/* EXPERIENCE PREVIEW CANVASES */
+(function(){
+  var dCv=document.getElementById('exp-cv-dream'),dCtx=dCv.getContext('2d'),dT=0;
+  function resizeD(){dCv.width=dCv.offsetWidth;dCv.height=dCv.offsetHeight;}
+  setTimeout(resizeD,100);window.addEventListener('resize',resizeD,{passive:true});
+  var panels=[{c:'#060000',a:[220,30,30]},{c:'#000210',a:[50,100,220]},{c:'#000004',a:[100,20,180]},{c:'#000C18',a:[20,140,220]},{c:'#04000C',a:[200,160,20]}];
+  (function dLoop(){
+    if(!dCv.width)return requestAnimationFrame(dLoop);
+    var W=dCv.width,H=dCv.height;dT+=.018;
+    dCtx.fillStyle='rgba(4,2,0,1)';dCtx.fillRect(0,0,W,H);
+    var pw=W/5;
+    panels.forEach(function(p,i){var c=p.a;var g=dCtx.createLinearGradient(i*pw,0,i*pw,H);g.addColorStop(0,p.c);g.addColorStop(1,'rgba('+c[0]*1.2+','+c[1]*1.2+','+c[2]*1.2+',.08)');dCtx.fillStyle=g;dCtx.fillRect(i*pw,0,pw,H);dCtx.fillStyle='rgba(255,255,255,.025)';dCtx.fillRect(i*pw+pw-1,0,1,H);var pulse=Math.sin(dT*.6+i)*H*.03;var rg=dCtx.createRadialGradient(i*pw+pw*.5,H*.5+pulse,0,i*pw+pw*.5,H*.5,pw*.7);rg.addColorStop(0,'rgba('+c[0]+','+c[1]+','+c[2]+',.08)');rg.addColorStop(1,'rgba(0,0,0,0)');dCtx.fillStyle=rg;dCtx.fillRect(i*pw,0,pw,H);});
+    requestAnimationFrame(dLoop);
+  })();
+
+  var mCv=document.getElementById('exp-cv-maze'),mCtx=mCv.getContext('2d'),mT=0;
+  function resizeM(){mCv.width=mCv.offsetWidth;mCv.height=mCv.offsetHeight;}
+  setTimeout(resizeM,100);window.addEventListener('resize',resizeM,{passive:true});
+  var mPts=[];for(var i=0;i<50;i++)mPts.push({x:Math.random(),y:Math.random(),a:Math.random()*.05,ph:Math.random()*Math.PI*2,s:.4+Math.random()*1.2});
+  (function mLoop(){
+    if(!mCv.width)return requestAnimationFrame(mLoop);
+    var W=mCv.width,H=mCv.height;mT+=.014;
+    mCtx.fillStyle='rgba(0,0,0,.4)';mCtx.fillRect(0,0,W,H);
+    var wallColors=['rgba(20,12,30,1)','rgba(16,9,24,1)','rgba(12,7,20,1)'];
+    var slices=Math.floor(W/3);
+    for(var i=0;i<slices;i++){var ht=40+Math.sin(i*0.3+mT)*(H*.38);mCtx.fillStyle=wallColors[i%3];mCtx.fillRect(i*3,H/2-ht/2,3,ht);}
+    var cg=mCtx.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,W*.4);cg.addColorStop(0,'rgba(180,120,255,.06)');cg.addColorStop(1,'rgba(0,0,0,0)');mCtx.fillStyle=cg;mCtx.fillRect(0,0,W,H);
+    mPts.forEach(function(p){var a=p.a*(Math.sin(mT*.4+p.ph)*.5+.5);mCtx.beginPath();mCtx.arc(p.x*W,p.y*H,p.s,0,Math.PI*2);mCtx.fillStyle='rgba(180,120,255,'+a+')';mCtx.fill();});
+    requestAnimationFrame(mLoop);
+  })();
+})();
+
+/* AUDIO PLAYBACK */
+var currentPlayBtn=null,currentAudio=null;
+function toggleTrackPlay(btn,audId){
+  var aud=document.getElementById(audId);
+  if(currentAudio&&currentAudio!==aud){currentAudio.pause();currentAudio.currentTime=0;if(currentPlayBtn){currentPlayBtn.textContent='▶';currentPlayBtn.classList.remove('playing');currentPlayBtn.closest('.tcard').classList.remove('playing');}}
+  if(aud.paused){aud.play().catch(function(){});btn.textContent='■';btn.classList.add('playing');btn.closest('.tcard').classList.add('playing');currentAudio=aud;currentPlayBtn=btn;}
+  else{aud.pause();aud.currentTime=0;btn.textContent='▶';btn.classList.remove('playing');btn.closest('.tcard').classList.remove('playing');currentAudio=null;currentPlayBtn=null;}
+}
+
+/* FILTER */
+function filterCat(btn,cat){
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');
+  var cards=document.querySelectorAll('.tcard');var count=0;
+  cards.forEach(function(c){
+    var show=cat==='all'||(cat==='vocal'&&c.dataset.cat==='vocal')||(cat==='instrumental'&&c.dataset.cat==='instrumental')||(cat==='stems'&&c.dataset.stems==='true');
+    c.style.display=show?'grid':'none';if(show)count++;
+  });
+  document.getElementById('track-count-n').textContent=count;
+}
+function toggleChip(btn){btn.classList.toggle('on');}
+
+/* MODAL */
+function openLicModal(title){document.getElementById('lic-track-name').textContent=title;document.getElementById('lic-modal').style.display='flex';}
+
+/* REVEAL */
+var rvEls=document.querySelectorAll('.rv,.rv-l,.rv-r');
+(function(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});rvEls.forEach(function(el){obs.observe(el);});})();
+</script>
+</body>
+</html>
