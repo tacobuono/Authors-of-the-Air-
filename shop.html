@@ -832,7 +832,7 @@ function stopPlay(){
 function openModal(title){document.getElementById('mt').textContent=title;document.getElementById('mo').classList.add('open');document.body.style.overflow='hidden';}
 document.getElementById('mc2').addEventListener('click',function(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';});
 document.getElementById('mo').addEventListener('click',function(e){if(e.target===this){this.classList.remove('open');document.body.style.overflow='';}});
-document.querySelectorAll('.lo').forEach(function(o){o.addEventListener('click',function(){document.querySelectorAll('.lo').forEach(function(x){x.style.borderColor='';});o.style.borderColor='var(--violet)';});});
+(function(l){l.forEach(function(o){o.addEventListener('click',function(){l.forEach(function(x){x.style.borderColor='';});o.style.borderColor='var(--violet)';});});})(document.querySelectorAll('.lo'));
 function goContact(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';document.getElementById('contact').scrollIntoView({behavior:'smooth'});}
 
 /* ─── STORY SCROLL ─── */
