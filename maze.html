@@ -396,15 +396,34 @@ function renderFrame(){
   var halfH=H>>1;
 
   // Sky/floor
-  for(var y=0;y<H;y++){
-    var row=y*W;
-    if(y>halfH){
-      var t=(y-halfH)/halfH;
-      var fr=Math.round(ambFog[0]*t*.4),fg2=Math.round(ambFog[1]*t*.4),fb=Math.round(ambFog[2]*t*.4);
-      for(var x=0;x<W;x++){var i=(row+x)*4;data[i]=fr;data[i+1]=fg2;data[i+2]=fb;data[i+3]=255;}
-    }else{
-      for(var x2=0;x2<W;x2++){var i2=(row+x2)*4;data[i2]=0;data[i2+1]=0;data[i2+2]=0;data[i2+3]=255;}
+  var data32 = new Uint32Array(data.buffer);
+  var isLittleEndian = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+
+  var limit = (halfH + 1) * W;
+  var end = W * H;
+  var i = 0;
+  var black = 0xFF000000;
+
+  while (i < limit) {
+    data32[i++] = black;
+  }
+
+  var y = halfH + 1;
+  while (i < end) {
+    var t = (y - halfH) / halfH;
+    var fr = Math.round(ambFog[0] * t * .4);
+    var fg2 = Math.round(ambFog[1] * t * .4);
+    var fb = Math.round(ambFog[2] * t * .4);
+
+    var color = isLittleEndian
+        ? ((255 << 24) | (fb << 16) | (fg2 << 8) | fr)
+        : ((fr << 24) | (fg2 << 16) | (fb << 8) | 255);
+
+    var rowEnd = i + W;
+    while (i < rowEnd) {
+      data32[i++] = color;
     }
+    y++;
   }
 
   // Raycast
