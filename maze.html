@@ -562,16 +562,66 @@ var ltx=null;
 canvas.addEventListener('touchmove',function(e){e.preventDefault();if(e.touches.length===1){var t=e.touches[0];if(ltx!==null)mouseDelta+=(t.clientX-ltx)*.0032;ltx=t.clientX;}},{passive:false});
 canvas.addEventListener('touchend',function(){ltx=null;});
 
-function handleMovement(){
-  var rot=0,fX=0,fY=0,sp=P.speed,rs=P.rotSpeed;
-  if(keys['ArrowUp']  ||keys['w']||keys['W']||mobileKeys.up)   {fX+=P.dirX*sp;fY+=P.dirY*sp;}
-  if(keys['ArrowDown'] ||keys['s']||keys['S']||mobileKeys.down) {fX-=P.dirX*sp;fY-=P.dirY*sp;}
-  if(keys['ArrowLeft'] ||keys['a']||keys['A']||mobileKeys.left) rot-=rs;
-  if(keys['ArrowRight']||keys['d']||keys['D']||mobileKeys.right)rot+=rs;
-  if(Math.abs(mouseDelta)>.0006){rot+=mouseDelta;mouseDelta*=.68;}
-  if(Math.abs(mouseDelta)<.0002)mouseDelta=0;
-  if(rot){var oDX=P.dirX,oPX=P.planeX;P.dirX=oDX*Math.cos(rot)-P.dirY*Math.sin(rot);P.dirY=oDX*Math.sin(rot)+P.dirY*Math.cos(rot);P.planeX=oPX*Math.cos(rot)-P.planeY*Math.sin(rot);P.planeY=oPX*Math.sin(rot)+P.planeY*Math.cos(rot);}
-  if(fX||fY){var m=.28;if(isPassable(P.x+fX,P.y-m)&&isPassable(P.x+fX,P.y+m))P.x+=fX;if(isPassable(P.x-m,P.y+fY)&&isPassable(P.x+m,P.y+fY))P.y+=fY;}
+function handleMovement() {
+  var rot = 0;
+  var fX = 0;
+  var fY = 0;
+  var sp = P.speed;
+  var rs = P.rotSpeed;
+
+  var moveForward = keys['ArrowUp'] || keys['w'] || keys['W'] || mobileKeys.up;
+  var moveBackward = keys['ArrowDown'] || keys['s'] || keys['S'] || mobileKeys.down;
+  var turnLeft = keys['ArrowLeft'] || keys['a'] || keys['A'] || mobileKeys.left;
+  var turnRight = keys['ArrowRight'] || keys['d'] || keys['D'] || mobileKeys.right;
+
+  if (moveForward) {
+    fX += P.dirX * sp;
+    fY += P.dirY * sp;
+  }
+  if (moveBackward) {
+    fX -= P.dirX * sp;
+    fY -= P.dirY * sp;
+  }
+  if (turnLeft) {
+    rot -= rs;
+  }
+  if (turnRight) {
+    rot += rs;
+  }
+
+  if (Math.abs(mouseDelta) > 0.0006) {
+    rot += mouseDelta;
+    mouseDelta *= 0.68;
+  }
+  if (Math.abs(mouseDelta) < 0.0002) {
+    mouseDelta = 0;
+  }
+
+  if (rot) {
+    var cosRot = Math.cos(rot);
+    var sinRot = Math.sin(rot);
+    var oDX = P.dirX;
+    var oPX = P.planeX;
+
+    P.dirX = oDX * cosRot - P.dirY * sinRot;
+    P.dirY = oDX * sinRot + P.dirY * cosRot;
+    P.planeX = oPX * cosRot - P.planeY * sinRot;
+    P.planeY = oPX * sinRot + P.planeY * cosRot;
+  }
+
+  if (fX || fY) {
+    var m = 0.28;
+
+    var canMoveX = isPassable(P.x + fX, P.y - m) && isPassable(P.x + fX, P.y + m);
+    if (canMoveX) {
+      P.x += fX;
+    }
+
+    var canMoveY = isPassable(P.x - m, P.y + fY) && isPassable(P.x + m, P.y + fY);
+    if (canMoveY) {
+      P.y += fY;
+    }
+  }
 }
 
 /* WHISPERS */
