@@ -661,7 +661,8 @@ function toggleTrackPlay(btn,audId){
 }
 
 /* FILTER */
-);btn.classList.add('on');
+function filterTracks(cat, btn){
+  if(btn) btn.classList.add('on');
   var cards=document.querySelectorAll('.tcard');var count=0;
   cards.forEach(function(c){
     var show=cat==='all'||(cat==='vocal'&&c.dataset.cat==='vocal')||(cat==='instrumental'&&c.dataset.cat==='instrumental')||(cat==='stems'&&c.dataset.stems==='true');
