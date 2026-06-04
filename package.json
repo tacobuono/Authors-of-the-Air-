@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  },
+  "name": "app",
+  "version": "1.0.0",
+  "description": "Authors of the Air creates original music for film, TV, advertising, trailers, and custom sync briefs.",
+  "main": "test_dist2d.js",
+  "directories": {
+    "test": "tests"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tacobuono/Authors-of-the-Air-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tacobuono/Authors-of-the-Air-/issues"
+  },
+  "homepage": "https://github.com/tacobuono/Authors-of-the-Air-#readme"
+}
