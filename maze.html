@@ -245,6 +245,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
 <audio id="aud-skye-spirit"    src="Audio/Skye%20Spirit.mp3"    preload="none" loop></audio>
 <audio id="aud-bop"            src="Audio/bop.mp3"            preload="none" loop></audio>
 
+<script src="js/tracks.js"></script>
 <script>
 /* ══════════════════════════════════════
    CATALOG TRACKS (8 placeholder rooms)
@@ -264,13 +265,7 @@ var TRACKS=[
    HIDDEN SONG DOORS — Ben's real tracks
    Audio: audio/filename.mp3 (same folder as HTML)
 ══════════════════════════════════════*/
-var DOORS=[
-  {name:"Anxiety",       audioId:"aud-anxiety",       x:5, y:6,  col:[200,30,30],  glow:[255,40,40],  whisper:"it's always there...", icon:"🔴"},
-  {name:"Two Way Street",audioId:"aud-two-way-street",x:13,y:6,  col:[40,80,220],  glow:[60,120,255], whisper:"it goes both ways...",  icon:"🔵"},
-  {name:"Secrets",       audioId:"aud-secrets",       x:8, y:10, col:[100,20,160], glow:[140,40,220], whisper:"don't tell anyone...",  icon:"🟣"},
-  {name:"Skye Spirit",   audioId:"aud-skye-spirit",   x:6, y:12, col:[20,160,200], glow:[40,200,240], whisper:"look up...",            icon:"🩵"},
-  {name:"Bop",           audioId:"aud-bop",           x:10,y:4,  col:[200,160,20], glow:[255,220,40], whisper:"feel it...",            icon:"🟡"}
-];
+var DOORS=SHARED_TRACKS.map(function(t){ return {name:t.name,audioId:t.aud,x:t.mazeX,y:t.mazeY,col:t.mazeCol,glow:t.mazeGlow,whisper:t.whisper,icon:t.icon}; });
 var DOOR_MAP={};DOORS.forEach(function(d){DOOR_MAP[d.x+','+d.y]=d;});
 
 /* ══════════════════════════════════════
