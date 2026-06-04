@@ -660,7 +660,7 @@ function toggleTrackPlay(btn,audId){
 }
 
 /* FILTER */
-);btn.classList.add('on');
+function filterCatOld(btn, cat) { document.querySelectorAll(".fb").forEach(b => b.classList.remove("on")); btn.classList.add("on");
   var cards=document.querySelectorAll('.tcard');var count=0;
   cards.forEach(function(c){
     var show=cat==='all'||(cat==='vocal'&&c.dataset.cat==='vocal')||(cat==='instrumental'&&c.dataset.cat==='instrumental')||(cat==='stems'&&c.dataset.stems==='true');
@@ -682,7 +682,7 @@ function filterCat(btn, cat) {
   btn.classList.add('on');
   let count = 0;
   document.querySelectorAll('.tcard').forEach(card => {
-    const cats = card.getAttribute('data-cat').split(' ');
+    const cats = (card.getAttribute('data-cat') || '').split(' ');
     if (cat === 'all' || cats.includes(cat)) {
       card.style.display = 'block';
       count++;
