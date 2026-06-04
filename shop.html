@@ -729,7 +729,12 @@ var TRACKS=[
 })();
 
 /* ─── NAV ─── */
-window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('sc',window.scrollY>60);},{passive:true});
+(function() {
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function() {
+    if (nav) nav.classList.toggle('sc', window.scrollY > 60);
+  }, { passive: true });
+})();
 
 /* ─── TICKER ─── */
 (function(){
