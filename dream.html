@@ -206,20 +206,10 @@ body::after{content:'';position:fixed;inset:0;z-index:5000;pointer-events:none;
 <audio id="aud-skye-spirit"    src="Audio/Skye%20Spirit.mp3"    preload="none" loop></audio>
 <audio id="aud-bop"            src="Audio/bop.mp3"            preload="none" loop></audio>
 
+<script src="js/tracks.js"></script>
 <script>
 /* ═══════ SONGS ════════*/
-var SONGS=[
-  {id:1,name:"Anxiety",aud:"aud-anxiety",hint:"Move your mouse — push the dark away",
-   bg:["#060000","#120000"],accent:[220,30,30],glow:[255,50,50],licBg:"#600010"},
-  {id:2,name:"Two Way Street",aud:"aud-two-way-street",hint:"Mouse blends the two worlds",
-   bg:["#000210","#000820"],accent:[50,100,220],glow:[80,140,255],licBg:"#142050"},
-  {id:3,name:"Secrets",aud:"aud-secrets",hint:"Move the light — find what's hidden",
-   bg:["#000004","#04000C"],accent:[100,20,180],glow:[140,60,240],licBg:"#200050"},
-  {id:4,name:"Skye Spirit",aud:"aud-skye-spirit",hint:"Rising — look up",
-   bg:["#000C18","#001828"],accent:[20,140,220],glow:[60,200,255],licBg:"#082840"},
-  {id:5,name:"Bop",aud:"aud-bop",hint:"Click anywhere to throw shapes",
-   bg:["#04000C","#080016"],accent:[200,160,20],glow:[255,220,40],licBg:"#201000"}
-];
+var SONGS=SHARED_TRACKS.map(function(t){ return {id:t.id,name:t.name,aud:t.aud,hint:t.hint,bg:t.bg,accent:t.accent,glow:t.glow,licBg:t.licBg}; });
 
 /* ═══════ CANVAS / SIZE ════════*/
 var sCv=document.getElementById('studio-cv');
