@@ -602,11 +602,15 @@ document.querySelectorAll('a,button,.tcard,.feat,.exp-card,.lo,.ci-item').forEac
 function smooth(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
 
 /* SCROLL */
-window.addEventListener('scroll',function(){
-  var sy=window.scrollY;
-  document.getElementById('sp').style.width=(sy/(document.body.scrollHeight-innerHeight)*100)+'%';
-  document.getElementById('nav').classList.toggle('solid',sy>60);
-},{passive:true});
+(function() {
+  var sp = document.getElementById('sp');
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function() {
+    var sy = window.scrollY;
+    if (sp) sp.style.width = (sy / (document.body.scrollHeight - innerHeight) * 100) + '%';
+    if (nav) nav.classList.toggle('solid', sy > 60);
+  }, { passive: true });
+})();
 
 /* HERO CANVAS */
 var hCv=document.getElementById('hero-cv'),hCtx=hCv.getContext('2d');
