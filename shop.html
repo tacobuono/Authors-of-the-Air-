@@ -758,6 +758,7 @@ function renderTracks(filtered){
   mn.textContent=vis.length;
   noRes.style.display=vis.length===0?'block':'none';
   list.innerHTML='';
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]; }); }
   filtered.forEach(function(t,idx){
     var vl=t.vocals==='instrumental'?'Instr.':t.vocals==='vocal-flex'?'Voc+Instr':'Vocal';
     var row=document.createElement('div');
@@ -766,18 +767,24 @@ function renderTracks(filtered){
     row.innerHTML=
       '<div class="tr-idx">'+(String(idx+1).padStart(2,'0'))+'</div>'+
       '<div class="tr-title-wrap">'+
-        '<div class="tr-title">'+t.title+'</div>'+
-        '<div class="tr-tags">'+t.tags.map(function(tg){return '<span class="tr-tag">'+tg+'</span>';}).join('')+'</div>'+
+        '<div class="tr-title">'+esc(t.title)+'</div>'+
+        '<div class="tr-tags">'+t.tags.map(function(tg){return '<span class="tr-tag">'+esc(tg)+'</span>';}).join('')+'</div>'+
       '</div>'+
-      '<div class="tr-meta-col bpm"><div class="tr-meta-val">'+t.bpm+'</div><div class="tr-meta-lbl">BPM</div></div>'+
-      '<div class="tr-meta-col key"><div class="tr-meta-val">'+t.key+'</div><div class="tr-meta-lbl">Key &bull; '+vl+'</div></div>'+
+      '<div class="tr-meta-col bpm"><div class="tr-meta-val">'+esc(t.bpm)+'</div><div class="tr-meta-lbl">BPM</div></div>'+
+      '<div class="tr-meta-col key"><div class="tr-meta-val">'+esc(t.key)+'</div><div class="tr-meta-lbl">Key &bull; '+esc(vl)+'</div></div>'+
       '<div class="tr-arc">'+arcViz(t.energy)+'</div>'+
-      '<div class="tr-waveform" id="wf-'+t.id+'" onclick="togglePlay('+t.id+')">'+wfBars(t.wf)+'</div>'+
+      '<div class="tr-waveform" id="wf-'+t.id+'">'+wfBars(t.wf)+'</div>'+
       '<div class="tr-actions">'+
-        '<button class="tr-play" id="pb-'+t.id+'" onclick="togglePlay('+t.id+')"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button>'+
-        '<button class="tr-lic" onclick="openModal(\''+t.title+'\')">License</button>'+
-        (t.stems?'<button class="tr-stems" onclick="openModal(\''+t.title+' \u2014 Stems\')">Stems</button>':'')+
+        '<button class="tr-play" id="pb-'+t.id+'"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button>'+
+        '<button class="tr-lic">License</button>'+
+        (t.stems?'<button class="tr-stems">Stems</button>':'')+
       '</div>';
+    row.querySelector('.tr-waveform').addEventListener('click', function() { togglePlay(t.id); });
+    row.querySelector('.tr-play').addEventListener('click', function() { togglePlay(t.id); });
+    row.querySelector('.tr-lic').addEventListener('click', function() { openModal(t.title); });
+    if(t.stems) {
+      row.querySelector('.tr-stems').addEventListener('click', function() { openModal(t.title + ' — Stems'); });
+    }
     list.appendChild(row);
   });
 }
