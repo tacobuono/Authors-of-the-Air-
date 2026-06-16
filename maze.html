@@ -247,6 +247,12 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
 
 <script src="js/tracks.js"></script>
 <script>
+function escapeHTML(str) {
+  return String(str).replace(/[&<>'"]/g, function(tag) {
+    var charsToReplace = { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' };
+    return charsToReplace[tag] || tag;
+  });
+}
 /* ══════════════════════════════════════
    CATALOG TRACKS (8 placeholder rooms)
 ══════════════════════════════════════*/
@@ -600,7 +606,7 @@ function updateHUD(now){
     var t=nr.room.track;
     document.getElementById('ti-num').textContent=String(t.id).padStart(2,'0')+' / 08';
     document.getElementById('ti-title').textContent=t.title;
-    document.getElementById('ti-meta').innerHTML='<span class="ti-pill">'+t.bpm+' BPM</span><span class="ti-pill">'+t.key+'</span><span class="ti-pill">'+t.dur+'</span><span class="ti-pill">'+t.vocals+'</span>'+(t.stems?'<span class="ti-pill">Stems ✓</span>':'');
+    document.getElementById('ti-meta').innerHTML='<span class="ti-pill">'+escapeHTML(t.bpm)+' BPM</span><span class="ti-pill">'+escapeHTML(t.key)+'</span><span class="ti-pill">'+escapeHTML(t.dur)+'</span><span class="ti-pill">'+escapeHTML(t.vocals)+'</span>'+(t.stems?'<span class="ti-pill">Stems ✓</span>':'');
     document.getElementById('ti-tags').textContent=t.tags;
     document.getElementById('ti-lic').style.background=t.licBg;document.getElementById('ti-lic').style.color='#fff';
     infoEl.classList.add('visible');
